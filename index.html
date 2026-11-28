@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Intermolecular Forces Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@500;700&display=swap">
+<style>
+/* Intermolecular Forces Lab: solid lines = covalent bonds, dashed/dotted = intermolecular forces; δ+ amber, δ− violet; electron density = grey shading; atom colors are labels only (no red/blue, reserved for protons/neutrons); each station pairs an interactive model (left) with tasks (right), stacking on narrow screens. Dark navy palette on bare :root; light via prefers-color-scheme (Auto) or data-theme="light"; header toggle cycles Auto/Light/Dark. Particle colors: protons red, neutrons blue, electrons grey. Atom status rings: green = complete outer shell, amber dashed = needs more shared pairs, red = too many shared pairs (always with a text label). */
+:root{
+  color-scheme:dark;
+  --bg:#0b1020; --bg2:#10172b; --panel:#141c33; --panel2:#1a2440; --ink:#e9edf8; --muted:#9ba6c4; --line:#2a3657;
+  --accent:#7dd3fc; --accent-ink:#04202e; --glow:rgba(125,211,252,.2); --cov:#c9d1dd; --pos:#ffb547; --neg:#c4a3ff; --dens:#d6dbe6; --waterc:rgba(125,211,252,.10);
+  --pro:#ff5a5f; --neu:#4f8dff; --ele:#c9d1dd;
+  --cat:#ffb547; --cat-soft:rgba(255,181,71,.16); --an:#c4a3ff; --an-soft:rgba(196,163,255,.16);
+  --ok:#5fdc8f; --ok-soft:#12321f; --no:#ff7b7b; --no-soft:#3b1b20; --warn-soft:#3a2e12;
+  --bg-glow:#1d2a55; --stage-hi:#1a2446; --bulb:#ffe066;
+  --particle-edge:#0b1020; --shadow:rgba(0,0,0,.4);
+  --display:"Red Hat Display",ui-sans-serif,system-ui,sans-serif;
+  --body:"Red Hat Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Red Hat Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f1f3f9; --bg2:#f7f8fc; --panel:#ffffff; --panel2:#eef1f8; --ink:#141a2e; --muted:#4d5672; --line:#cfd5e6;
+    --accent:#0369a1; --accent-ink:#ffffff; --glow:rgba(3,105,161,.15); --cov:#3a4058; --pos:#a35a00; --neg:#6a3fc8; --dens:#3a4058; --waterc:rgba(3,105,161,.07);
+    --pro:#d42a3c; --neu:#1d5fd8; --ele:#5b6475;
+    --cat:#a35a00; --cat-soft:rgba(163,90,0,.1); --an:#6a3fc8; --an-soft:rgba(106,63,200,.1);
+    --ok:#12733f; --ok-soft:#dcf2e4; --no:#bd2537; --no-soft:#fbe4e7; --warn-soft:#fbefcf;
+    --bg-glow:#dfe6fb; --stage-hi:#ffffff; --bulb:#e0a800;
+    --particle-edge:#ffffff; --shadow:rgba(20,26,46,.16);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f1f3f9; --bg2:#f7f8fc; --panel:#ffffff; --panel2:#eef1f8; --ink:#141a2e; --muted:#4d5672; --line:#cfd5e6;
+  --accent:#0369a1; --accent-ink:#ffffff; --glow:rgba(3,105,161,.15); --cov:#3a4058; --pos:#a35a00; --neg:#6a3fc8; --dens:#3a4058; --waterc:rgba(3,105,161,.07);
+  --pro:#d42a3c; --neu:#1d5fd8; --ele:#5b6475;
+  --cat:#a35a00; --cat-soft:rgba(163,90,0,.1); --an:#6a3fc8; --an-soft:rgba(106,63,200,.1);
+  --ok:#12733f; --ok-soft:#dcf2e4; --no:#bd2537; --no-soft:#fbe4e7; --warn-soft:#fbefcf;
+  --bg-glow:#dfe6fb; --stage-hi:#ffffff; --bulb:#e0a800;
+  --particle-edge:#ffffff; --shadow:rgba(20,26,46,.16);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:radial-gradient(900px 500px at 80% -10%,var(--bg-glow) 0%,transparent 60%),var(--bg);background-color:var(--bg);background-repeat:no-repeat;color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,4.4vw,3rem);font-weight:900;letter-spacing:-.02em}
+h2{font-size:1.55rem;font-weight:900}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;padding:8px 14px;border-radius:9px;cursor:pointer;line-height:1.2}
+.btn:hover{box-shadow:0 0 0 4px var(--glow)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.ghost[aria-pressed="true"]{border-color:var(--accent);background:var(--glow)}
+.btn.sm{padding:5px 10px;font-size:.86rem}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:grid;gap:14px}
+select,input[type=text],input:not([type]){background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+input[type=text],input:not([type]){font-family:var(--mono);font-size:1rem;width:100%}
+input.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:700}
+input.no{border-color:var(--no);background:var(--no-soft)}
+input:disabled{opacity:1}
+input[type=range]{accent-color:var(--accent);width:100%}
+textarea{width:100%;min-height:150px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--mono);font-size:.84rem;color:var(--ink)}
+.top{padding-block:24px 4px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.top .sub{color:var(--muted);max-width:60ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.goals{margin-top:16px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:10px 16px}
+.goals summary{cursor:pointer;font-weight:700}
+.goals .g{display:grid;gap:10px;margin-top:10px;max-width:80ch}
+.goals ol{margin:4px 0 0;padding-left:22px}
+.rail{display:flex;gap:6px;overflow-x:auto;margin-top:16px;padding-bottom:4px}
+.rail button{flex:none;display:grid;gap:1px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:118px}
+.rail .n{font-family:var(--mono);font-size:.7rem;color:var(--muted)} .rail .t{font-weight:700;font-size:.92rem}
+.rail button[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.rail button.done .n{color:var(--ok)}
+.progress{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.progress .bar{flex:1 1 220px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok))}
+.progress .lbl{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+main section{display:grid;gap:18px;margin-top:22px}
+.shead{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+.shead .t{display:grid;gap:6px;max-width:74ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.card.alt{background:var(--panel2)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+@media (max-width:880px){.grid2,.wide{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.note{border-left:4px solid var(--accent);background:var(--bg2);padding:10px 14px;border-radius:0 8px 8px 0}
+.note.mis{border-left-color:var(--no)} .note.ok{border-left-color:var(--ok)}
+.brief{border:1px solid var(--accent);background:linear-gradient(135deg,var(--glow),transparent 70%);border-radius:var(--r);padding:14px 18px;display:grid;gap:6px}
+.keyidea{border:1px dashed var(--accent);border-radius:8px;padding:8px 12px;font-size:.94rem}
+.fb{min-height:1.4em;font-weight:700}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+.hint{background:var(--warn-soft);padding:8px 12px;border-radius:8px}
+.badge{display:inline-block;font-family:var(--mono);font-size:.74rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent} .badge.no{background:var(--no-soft);color:var(--no);border-color:transparent}
+.starter{font-size:.88rem;color:var(--muted);font-style:italic}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+thead th{background:var(--panel2)}
+td input{max-width:120px;margin:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.86rem}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.dot.p{background:var(--pro)} .dot.n{background:var(--neu)} .dot.e{background:var(--ele)}
+.caption{font-size:.83rem;color:var(--muted)}
+.stage{background:radial-gradient(circle at 50% 46%,var(--stage-hi),var(--bg2) 72%);border:1px solid var(--line);border-radius:var(--r);padding:6px;min-width:0}
+svg text{font-family:var(--mono),monospace}
+.fields .fld{align-content:end}
+.readout{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.ro{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:2px}
+.ro span{font-size:.76rem;color:var(--muted)} .ro b{font-family:var(--mono);font-size:1.15rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fld{display:grid;gap:4px;font-size:.84rem;color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:700;font-size:.88rem}
+.chips button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+fieldset.mc{border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;display:grid;gap:6px;margin:0;min-width:0}
+fieldset.mc legend{font-weight:700;padding:0 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;cursor:pointer}
+.opt:hover{background:var(--panel2)}
+.opt input{margin-top:5px;accent-color:var(--accent);flex:none}
+.big{font-family:var(--mono);font-size:1.6rem;font-weight:700}
+.eq{font-family:var(--mono);font-size:1.02rem}
+.term{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline dotted;cursor:help;font:inherit}
+.tip{position:absolute;z-index:30;max-width:280px;background:var(--panel2);border:1px solid var(--accent);border-radius:8px;padding:8px 10px;font-size:.88rem;box-shadow:0 10px 30px var(--shadow)}
+.mini{display:grid;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;max-width:320px}
+.fq{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px 16px;display:grid;gap:10px;min-width:0}
+.fq.ok{border-color:var(--ok)} .fq.no{border-color:var(--no)}
+.fq .qh{display:flex;gap:10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.fq .qn{font-family:var(--mono);color:var(--accent);font-weight:700}
+.fq .exp{background:var(--no-soft);border-radius:8px;padding:8px 12px;font-size:.92rem}
+.scoreline{font-family:var(--display);font-size:2.2rem;font-weight:900}
+.qchips{display:flex;flex-wrap:wrap;gap:6px}
+.qchips button{width:40px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-family:var(--mono);font-weight:700}
+.qchips button.ok{color:var(--ok);border-color:var(--ok)} .qchips button.no{color:var(--no);border-color:var(--no)}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.ptable{display:grid;grid-template-columns:repeat(8,minmax(38px,1fr));gap:5px;max-width:540px}
+.ptable .gh{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-align:center;align-self:end}
+.elb{border:1px solid var(--line);border-top-width:5px;background:var(--panel2);border-radius:8px;padding:3px 2px;display:grid;justify-items:center;cursor:pointer;min-height:50px;line-height:1.1}
+.elb .z{font-family:var(--mono);font-size:.62rem;color:var(--muted)} .elb .s{font-family:var(--display);font-weight:900;font-size:1.05rem}
+.elb.metal{border-top-color:var(--cat)} .elb.nonmetal{border-top-color:var(--an)} .elb.noble{border-top-color:var(--muted)} .elb.metalloid{border-top-color:var(--ok)}
+.elb[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:1px}
+.elb.seen .z::after{content:" •";color:var(--accent)}
+.gap{visibility:hidden}
+.keyrow{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted)}
+.keyrow i{display:inline-block;width:14px;height:5px;border-radius:2px;margin-right:5px;vertical-align:2px}
+svg.atom{width:100%;max-width:330px;height:auto;display:block;margin:auto}
+svg.lewis{width:150px;height:auto;display:block}
+svg.big{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+svg.big .mv{cursor:grab}
+svg.big .mv:focus{outline:none} svg.big .mv:focus circle,svg.big .tgt:focus .ring{stroke:var(--accent);stroke-width:4}
+svg.big .tgt{cursor:pointer} svg.big .tgt:focus{outline:none}
+.sel circle{stroke:var(--accent)!important;stroke-width:4!important}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.ion{display:inline-grid;place-items:center;min-width:58px;height:58px;padding:0 6px;border-radius:30px;font-family:var(--mono);font-weight:700;font-size:1.02rem;border:3px solid;background:var(--panel2);color:var(--ink);cursor:grab;line-height:1}
+.ion small{display:block;font-size:.62rem;font-weight:500;color:var(--muted);margin-top:2px}
+.ion.cat{border-color:var(--cat);background:var(--cat-soft)} .ion.an{border-color:var(--an);background:var(--an-soft)}
+.ion[aria-pressed="true"]{box-shadow:0 0 0 4px var(--glow)}
+.ion.sm{min-width:44px;height:44px;font-size:.86rem;cursor:default}
+.zone{border:2px dashed var(--line);border-radius:12px;min-height:120px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:center}
+.zone.over{border-color:var(--accent);background:var(--glow)}
+.zone .ph{color:var(--muted);font-size:.9rem}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.counter{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.counter .cb{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);font-weight:900;font-size:1.1rem;cursor:pointer}
+.counter .cb:disabled{opacity:.4;cursor:not-allowed}
+.counter b{font-family:var(--mono);font-size:1.4rem;min-width:1.4em;text-align:center}
+.netbox{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.net{font-family:var(--display);font-size:2.3rem;font-weight:900;line-height:1}
+.net.zero{color:var(--ok)} .net.off{color:var(--no)}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;font-size:.84rem}
+.steps4 span{border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--muted)}
+.steps4 span.ok{border-color:var(--ok);color:var(--ok)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchips button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 9px;cursor:pointer;font-family:var(--mono);font-weight:700;font-size:.84rem}
+.tchips button[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.tchips button.ok{color:var(--ok);border-color:var(--ok)}
+.condgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.condgrid{grid-template-columns:minmax(0,1fr)}}
+.cond{border:1px solid var(--line);background:var(--panel2);border-radius:var(--r);padding:12px;display:grid;gap:8px;align-content:start}
+.cond.ok{border-color:var(--ok)} .cond.no{border-color:var(--no)}
+.cond svg{width:100%;height:auto;display:block}
+@keyframes drift{0%{transform:translate(0,0)}33%{transform:translate(7px,-5px)}66%{transform:translate(-6px,4px)}100%{transform:translate(4px,6px)}}
+.mob{animation:drift 2.2s ease-in-out infinite alternate;transform-box:fill-box}
+.shiftg{transition:transform .9s ease}
+.glosspanel{margin-top:14px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px}
+.glossterms{display:flex;flex-wrap:wrap;gap:6px}
+.glossterms button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;font-size:.86rem}
+.glossterms button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.glossdef{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--bg2);border-radius:10px;padding:10px 14px}
+.m2t th,.m2t td{padding:4px 5px;font-size:.88rem}
+.m2t td input{max-width:58px;padding:5px 6px}
+.m2t select{padding:5px 4px}
+.fq>.btn,.fq>div>.btn{justify-self:start}
+.formula{font-family:var(--mono);font-size:1.5rem;font-weight:700}
+body.still *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mbank{display:flex;flex-wrap:wrap;gap:8px}
+.mbank button{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);cursor:grab;font-family:var(--display);font-weight:900;font-size:1.2rem;line-height:1}
+.mbank button small{font-family:var(--mono);font-size:.6rem;font-weight:500;color:var(--muted)}
+.mbank button:hover{border-color:var(--accent)}
+svg.big .atm{cursor:grab} svg.big .bh{cursor:pointer}
+svg.big .atm:focus,svg.big .bh:focus{outline:none} svg.big .atm:focus .fr,svg.big .bh:focus .fr{stroke:var(--accent);stroke-width:3}
+.alist{display:grid;gap:4px;font-size:.88rem}
+.alist div{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:8px;background:var(--bg2)}
+.alist .ok{color:var(--ok)} .alist .under{color:var(--cat)} .alist .over{color:var(--no)}
+.sortrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;background:var(--bg2)}
+.sortrow.ok{outline:2px solid var(--ok)} .sortrow.no{outline:2px solid var(--no)}
+.mpbar{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;font-size:.88rem}
+.mpbar .tr{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.mpbar .tr i{display:block;height:100%;border-radius:7px}
+.optsvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.optsvg label{border:1px solid var(--line);border-radius:10px;padding:6px;display:grid;gap:4px;justify-items:center;cursor:pointer;background:var(--panel2)}
+.optsvg label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.optsvg svg{width:100%;max-width:170px;height:auto}
+.enb{background:color-mix(in srgb,var(--accent) calc(var(--enx) * 60%),var(--panel2))}
+.tok{border:2px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 12px;font-family:var(--mono);font-weight:700;font-size:1.15rem;cursor:grab}
+.tok[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+svg.big .dz{cursor:pointer} svg.big .dz:focus{outline:none} svg.big .dz:focus circle{stroke:var(--accent);stroke-width:4}
+svg.big .hit{cursor:pointer} svg.big .hit:focus{outline:none} svg.big .hit:focus line{stroke-width:7}
+svg.big .dragw{cursor:grab} svg.big .dragw:focus{outline:none} svg.big .dragw:focus circle{stroke-width:3}
+.halgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.halgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hal{display:grid;justify-items:center;text-align:center;gap:2px;background:var(--bg2);border-radius:10px;padding:6px}
+.ordlist{margin:0;padding-left:22px;display:grid;gap:6px}
+.ordlist li{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--bg2);border-radius:8px;padding:4px 8px}
+.ordlist li span:last-child{display:flex;gap:4px}
+@media print{.tools,.rail,.progress,.goals,#aSubmit,#retry,#printB{display:none!important}}
+</style>
+
+
+<header class="top"><div class="wrap">
+  <div class="stack" style="gap:6px"><p class="eyebrow">Regents Chemistry · Chemical bonding · Interactive lab</p><h1>Intermolecular Forces Lab</h1>
+    <p class="sub">Why do molecules stick together?</p></div>
+  <div class="tools">
+    <label class="small muted" for="modeSel">Class length</label><select id="modeSel"><option value="30">30 min (streamlined)</option><option value="45">40 min + 5-min extension</option></select>
+    <label class="small muted" for="lvlSel">Level</label><select id="lvlSel"><option value="1">Beginning</option><option value="2">Developing</option><option value="3">Approaching</option><option value="4">Proficient</option></select>
+    <button class="btn ghost sm" id="glossBtn" aria-expanded="false">Glossary</button>
+    <button class="btn ghost sm" id="readBtn">Read aloud</button>
+    <button class="btn ghost sm" id="motionBtn" aria-pressed="false">Reduce motion: off</button>
+    <button class="btn ghost sm" id="themeBtn" type="button" aria-label="Color theme: Auto (follows system setting). Activate to switch to Light.">Theme: Auto</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <details class="goals"><summary>Learning goals</summary><div class="g">
+    <p><b>Essential question:</b> How do intermolecular forces influence the physical properties of substances?</p>
+    <p><b>Today I will</b> investigate how molecules attract one another through London dispersion forces, dipole-dipole attractions, and hydrogen bonding. <b>So I can</b> identify the intermolecular forces present in substances and explain how these attractions influence their physical properties.</p>
+    <div><b>I am successful when I can:</b><ol><li>Distinguish between intramolecular bonds and intermolecular forces.</li><li>Explain why molecules attract one another.</li><li>Identify London dispersion forces, dipole-dipole attractions, and hydrogen bonding.</li><li>Explain that London dispersion forces occur in all atoms and molecules.</li><li>Explain that polar molecules exhibit dipole-dipole attractions.</li><li>Identify when hydrogen bonding occurs between molecules.</li><li>Determine the intermolecular forces present in a substance.</li><li>Compare the relative importance of intermolecular forces.</li><li>Predict differences in boiling points using molecular structure and intermolecular forces.</li><li>Explain how intermolecular forces affect evaporation, surface tension, and other physical properties.</li><li>Use scientific evidence to justify predictions about molecular behavior.</li></ol></div>
+    <p class="small muted">NYSSLS HS-PS1-3 · Boiling points are normal boiling points at 1 atm.</p></div></details>
+  <div class="glosspanel" id="gloss" hidden></div>
+  <nav class="rail" id="rail" aria-label="Modules"></nav>
+  <div class="progress" id="progress"></div>
+  <div id="views"></div>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),f1=x=>x.toFixed(1),lerp=(a,b,k)=>a+(b-a)*k,ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function sshuf(n,seed){let s=[...String(seed)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){s=(Math.imul(s,1103515245)+12345)>>>0;const j=(s>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const SUPD={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'},SUBD='₀₁₂₃₄₅₆₇₈₉';
+const sup=q=>q===0?'':(Math.abs(q)===1?'':SUPD[Math.abs(q)])+(q>0?'⁺':'⁻');
+const toSub=s=>String(s).replace(/\d/g,d=>SUBD[d]);
+const fromSub=s=>String(s).replace(/[₀-₉]/g,c=>String(SUBD.indexOf(c))).replace(/\s+/g,'');
+const chg=q=>(q>0?'+':'−')+Math.abs(q);
+
+
+/* ---------- state ---------- */
+const KEY='imf-lab-v1';
+const DEF=()=>({v:1,view:'m1',mode:45,level:2,still:false,
+ m1:{show:'both',clicked:{},q:{}},
+ m2:{tmp:true,ind:true,q:{},hal:null,seen:false},
+ m3:{rotA:0,rotB:0,dist:150,seen:{},q:{}},
+ m4:{wx:400,wy:110,hb:false,cls:{},clsChk:false,st:60,seenSt:{},q:{}},
+ m5:{sel:'H2O',order:['H2O','CH4','NH3','HCl'],ordChk:false,evA:20,evB:80,evDone:false,dom:{},domChk:false,q:{}},
+ m6:{a:{},sub:false,res:null,first:null},
+ mx:{pred:{},rev:{},ans:'',shown:false},name:''});
+function load(){const d=DEF();try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1)for(const k in d){if(s[k]!==undefined)d[k]=(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))?Object.assign(d[k],s[k]):s[k]}}catch(e){}return d}
+let S=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const still=()=>S.still||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const short=()=>S.mode===30;
+let TICK=null;
+const mcOK=(q,st,k)=>st[k]!=null&&q.o[st[k]][1];
+
+/* ---------- substance data (normal boiling points, 1 atm) ---------- */
+const SUB={CH4:{f:'CH₄',n:'methane',bp:-161.5,state:'gas',pol:false,hb:false},HCl:{f:'HCl',n:'hydrogen chloride',bp:-85.1,state:'gas',pol:true,hb:false},NH3:{f:'NH₃',n:'ammonia',bp:-33.3,state:'gas',pol:true,hb:true},H2O:{f:'H₂O',n:'water',bp:100.0,state:'liquid',pol:true,hb:true},
+ CO2:{f:'CO₂',n:'carbon dioxide',bp:-78.5,state:'gas',pol:false,hb:false,note:'sublimes at 1 atm'},HF:{f:'HF',n:'hydrogen fluoride',bp:19.5,state:'gas (near its 19.5 °C boiling point)',pol:true,hb:true},H2S:{f:'H₂S',n:'hydrogen sulfide',bp:-60.3,state:'gas',pol:true,hb:false},
+ F2:{f:'F₂',n:'fluorine',bp:-188.1,state:'gas',pol:false,hb:false},Cl2:{f:'Cl₂',n:'chlorine',bp:-34.0,state:'gas',pol:false,hb:false},Br2:{f:'Br₂',n:'bromine',bp:58.8,state:'liquid',pol:false,hb:false},I2:{f:'I₂',n:'iodine',bp:184.3,state:'solid',pol:false,hb:false}};
+const fmtT=t=>(t<0?'−'+(-t):t)+' °C';
+const imfs=k=>['London dispersion',...(SUB[k].pol?['dipole-dipole']:[]),...(SUB[k].hb?['hydrogen bonding']:[])];
+const dom=k=>SUB[k].hb?'hb':SUB[k].pol?'dd':'ldf';
+const DOMN={ldf:'London dispersion',dd:'Dipole-dipole',hb:'Hydrogen bonding'};
+
+/* ---------- 2-D molecule drawings ---------- */
+const ATC={C:['#5b6170','#fff'],H:['#eef1f6','#141a2e'],O:['#f0a63a','#141a2e'],N:['#a78bfa','#141a2e'],F:['#7ad67a','#141a2e'],Cl:['#4fbf73','#141a2e'],Br:['#c8834a','#141a2e'],I:['#b98ad6','#141a2e'],S:['#e8cf3c','#141a2e']};
+const RAD={H:11,C:16,N:16,O:16,F:15,Cl:19,Br:21,I:24,S:19};
+// atoms: [el,x,y,charge(+1 δ+,-1 δ−,0)], bonds:[[i,j,order]]
+const MD={H2O:{a:[['O',0,0,-1],['H',-26,22,1],['H',26,22,1]],b:[[0,1,1],[0,2,1]]},CH4:{a:[['C',0,0,0],['H',0,-30,0],['H',-28,12,0],['H',28,12,0],['H',0,24,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+ HCl:{a:[['H',-22,0,1],['Cl',16,0,-1]],b:[[0,1,1]]},HF:{a:[['H',-20,0,1],['F',14,0,-1]],b:[[0,1,1]]},NH3:{a:[['N',0,0,-1],['H',-28,14,1],['H',28,14,1],['H',0,-30,1]],b:[[0,1,1],[0,2,1],[0,3,1]]},
+ CO2:{a:[['C',0,0,0],['O',-34,0,0],['O',34,0,0]],b:[[0,1,2],[0,2,2]]},H2S:{a:[['S',0,0,-1],['H',-30,22,1],['H',30,22,1]],b:[[0,1,1],[0,2,1]]},
+ F2:{a:[['F',-15,0,0],['F',15,0,0]],b:[[0,1,1]]},Cl2:{a:[['Cl',-19,0,0],['Cl',19,0,0]],b:[[0,1,1]]},Br2:{a:[['Br',-21,0,0],['Br',21,0,0]],b:[[0,1,1]]},I2:{a:[['I',-24,0,0],['I',24,0,0]],b:[[0,1,1]]}};
+function tp(x,y,cx,cy,rot,sc){const r=rot*Math.PI/180;return [cx+(x*Math.cos(r)-y*Math.sin(r))*sc,cy+(x*Math.sin(r)+y*Math.cos(r))*sc]}
+function mol2(k,cx,cy,o={}){const m=MD[k],rot=o.rot||0,sc=o.sc||1;let s='';const P=a=>tp(a[1],a[2],cx,cy,rot,sc);
+ m.b.forEach(([i,j,ord],bi)=>{const [x1,y1]=P(m.a[i]),[x2,y2]=P(m.a[j]),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),px=-dy/L,py=dx/L;const offs=ord===2?[-3,3]:[0];
+  s+=`<g ${o.bclick?`class="hit" tabindex="0" role="button" data-hit="cov" data-key="cov${o.id}-${bi}" aria-label="Line between ${m.a[i][0]} and ${m.a[j][0]} inside one molecule"`:''}>${offs.map(of=>`<line x1="${f1(x1+px*of)}" y1="${f1(y1+py*of)}" x2="${f1(x2+px*of)}" y2="${f1(y2+py*of)}" stroke="var(--cov)" stroke-width="${o.hideCov?0:4}" stroke-linecap="round"/>`).join('')}${o.bclick?`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="transparent" stroke-width="16"/>`:''}</g>`});
+ m.a.forEach(a=>{const [x,y]=P(a),r=RAD[a[0]]*sc,[fill,tc]=ATC[a[0]];s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${fill}" stroke="var(--particle-edge)" stroke-width="1.5"/><text x="${f1(x)}" y="${f1(y+r*.36)}" text-anchor="middle" font-size="${f1(r*.95)}" font-weight="700" fill="${tc}">${a[0]}</text>`;
+  if(o.delta&&a[3]){const dy2=-r-8;s+=`<text x="${f1(x+(a[3]>0?r*.6:0))}" y="${f1(y+dy2)}" text-anchor="middle" font-size="${f1(12*Math.max(.8,sc))}" font-weight="700" fill="${a[3]>0?'var(--pos)':'var(--neg)'}">${a[3]>0?'δ+':'δ−'}</text>`}});
+ return s}
+const atomPos=(k,idx,cx,cy,rot,sc)=>tp(MD[k].a[idx][1],MD[k].a[idx][2],cx,cy,rot||0,sc||1);
+const imfLine=(x1,y1,x2,y2,type,attrs='')=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${type==='hb'?'var(--accent)':type==='dd'?'var(--pos)':type==='rep'?'var(--no)':'var(--muted)'}" stroke-width="${type==='hb'?3:2.5}" stroke-dasharray="${type==='ldf'?'2 5':'7 5'}" stroke-linecap="round" ${attrs}/>`;
+const legendLines=`<div class="keyrow"><span><svg width="28" height="8"><line x1="2" y1="4" x2="26" y2="4" stroke="var(--cov)" stroke-width="4"/></svg> covalent bond (within a molecule)</span><span><svg width="28" height="8"><line x1="2" y1="4" x2="26" y2="4" stroke="var(--accent)" stroke-width="3" stroke-dasharray="7 5"/></svg> hydrogen bond</span><span><svg width="28" height="8"><line x1="2" y1="4" x2="26" y2="4" stroke="var(--pos)" stroke-width="2.5" stroke-dasharray="7 5"/></svg> dipole-dipole</span><span><svg width="28" height="8"><line x1="2" y1="4" x2="26" y2="4" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="2 5"/></svg> London dispersion</span></div>`;
+const modelNote='<p class="caption">Simplified, illustrative models. Atom colors are labels only (red and blue are reserved for protons and neutrons). Grey shading = electron density, not individual electrons.</p>';
+
+/* ---------- glossary ---------- */
+const sv=(inner,w=260,h=120)=>`<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${w}px;height:auto">${inner}</svg>`;
+const hbPair=()=>{const a=atomPos('H2O',2,80,55),b=atomPos('H2O',0,190,70,200);return sv(mol2('H2O',80,55,{delta:1})+mol2('H2O',190,70,{rot:200,delta:1})+imfLine(a[0]+6,a[1]+4,b[0]-12,b[1]-4,'hb'))};
+const GL=[['intermolecular force','An attraction BETWEEN separate molecules (dashed lines here).',hbPair],['intramolecular bond','An attraction holding atoms together WITHIN a molecule, such as a covalent O—H bond (solid lines).',()=>sv(mol2('H2O',130,55,{}))],
+ ['London dispersion force','A weak attraction from temporary, shifting electron distributions. Present in ALL atoms and molecules.',()=>sv(`<ellipse cx="80" cy="60" rx="42" ry="30" fill="var(--dens)" opacity=".35"/><ellipse cx="190" cy="60" rx="42" ry="30" fill="var(--dens)" opacity=".35"/>`+mol2('CH4',80,60,{sc:.8})+mol2('CH4',190,60,{sc:.8})+imfLine(122,60,148,60,'ldf'))],
+ ['temporary dipole','A short-lived uneven electron distribution in a molecule.',()=>'δ− ⟵ shifting cloud ⟶ δ+'],['induced dipole','A dipole created in a neighboring molecule by a nearby temporary dipole.',()=>'(δ+ δ−) ⋯ (δ+ δ−)'],
+ ['dipole-dipole attraction','Attraction between the δ+ end of one polar molecule and the δ− end of another.',()=>{const a=atomPos('HCl',1,80,60),b=atomPos('HCl',0,170,60);return sv(mol2('HCl',80,60,{delta:1})+mol2('HCl',170,60,{delta:1})+imfLine(a[0]+18,a[1],b[0]-12,b[1],'dd'))}],
+ ['hydrogen bond','An especially strong dipole attraction between an H bonded to N, O, or F and a lone-pair atom (N, O, F) on a neighboring molecule. Not a covalent bond.',hbPair],
+ ['molecular polarity','Whether a whole molecule has a positive and negative end (polar) or not (nonpolar).',()=>'H₂O polar · CO₂ nonpolar'],['polarizability','How easily an electron cloud can be distorted. Bigger clouds (I₂) are more polarizable than small ones (F₂).',()=>'F₂ < Cl₂ < Br₂ < I₂'],
+ ['partial charge','A small charge (δ+ or δ−) from unequal sharing; much smaller than an ionic charge.',()=>'Hδ+ — Clδ−'],['boiling point','The temperature at which a liquid’s molecules separate into gas throughout the liquid (here, at 1 atm).',()=>'H₂O 100 °C · CH₄ −161.5 °C'],
+ ['melting point','The temperature at which a solid becomes a liquid.',()=>'Ice: 0 °C'],['evaporation','Molecules at the surface escaping into the gas phase below the boiling point.',()=>'faster when IMFs are weaker'],['volatility','How easily a substance evaporates. Weaker IMFs → more volatile.',()=>'acetone > water'],
+ ['surface tension','The “skin” on a liquid surface caused by molecules pulling on their neighbors (cohesion).',()=>'water: high, thanks to hydrogen bonding']];
+const GDEF=Object.fromEntries(GL.map(g=>[g[0],g[1]]));
+const T=(w,l)=>`<button class="term" data-term="${w}">${l||w}</button>`;
+let glossSel=0;
+function renderGloss(){const g=GL[glossSel];$('#gloss').innerHTML=`<div class="row" style="justify-content:space-between"><h3>Glossary</h3><button class="btn ghost sm" id="glossClose">Close</button></div><div class="glossterms">${GL.map((x,i)=>`<button data-g="${i}" aria-pressed="${i===glossSel}">${x[0]}</button>`).join('')}</div><div class="glossdef" aria-live="polite"><div style="flex:1 1 260px"><b style="text-transform:capitalize">${g[0]}</b><p>${g[1]}</p></div><div style="max-width:280px;flex:1 1 200px">${g[2]()}</div></div>`;
+ $$('[data-g]').forEach(b=>b.onclick=()=>{glossSel=+b.dataset.g;renderGloss()});$('#glossClose').onclick=()=>toggleGloss(false)}
+function toggleGloss(on){$('#gloss').hidden=!on;$('#glossBtn').setAttribute('aria-expanded',String(on));if(on)renderGloss()}
+/* ---------- shared UI helpers ---------- */
+function hint(id,text){if(S.level===4)return '';if(S.level===1)return `<p class="hint"><b>Hint:</b> ${text}</p>`;
+ return `<div><button class="btn ghost sm" data-hint="${id}" aria-expanded="false">Show hint</button><p class="hint" id="h-${id}" hidden><b>Hint:</b> ${text}</p></div>`}
+const starter=t=>S.level<=2?`<p class="starter">Sentence starter: ${t}</p>`:'';
+function mcHTML(key,q,st,opts={}){const a=st[key];const ok=a!=null&&q.o[a][1];
+ return `<fieldset class="mc" data-mc="${key}"><legend>${q.q}</legend>${sshuf(q.o.length,key).map(i=>`<label class="opt"><input type="radio" name="mc-${key}" value="${i}" ${a===i?'checked':''}><span>${q.o[i][0]}</span></label>`).join('')}
+ <p class="fb ${a==null?'':ok?'ok':'no'}" aria-live="polite">${a==null?'':(ok?'Correct. ':'Not quite. ')+(q.o[a][2]||'')}</p></fieldset>`}
+function wireMC(root,st,qs,after){$$('[data-mc]',root).forEach(fs=>{const key=fs.dataset.mc;$$('input',fs).forEach(r=>r.onchange=()=>{st[key]=+r.value;save();after?after():null})})}
+
+/* ---------- Bohr + Lewis drawings ---------- */
+function bohr(Z,ne,opts={}){const e=Object.values(EL).find(x=>x.Z===Z),N=e.A-Z,q=Z-ne,sh=shells(ne),R=[44,66,88,110];let s=`<svg class="atom" viewBox="0 0 260 260" role="img" aria-label="${e.name} ${q?'ion':'atom'}: ${Z} protons, ${N} neutrons, ${ne} electrons in shells ${cfg(ne)}">`;
+ const used=Math.max(sh.length,shells(Z).length);
+ for(let i=0;i<used;i++)s+=`<circle cx="130" cy="130" r="${R[i]}" fill="none" stroke="var(--line)" stroke-width="1.5" ${i>=sh.length?'stroke-dasharray="4 4"':''}/>`;
+ if(q)s+=`<circle cx="130" cy="130" r="${R[Math.max(0,sh.length-1)]+10}" fill="none" stroke="${q>0?'var(--cat)':'var(--an)'}" stroke-width="3" stroke-dasharray="7 5"/>`;
+ s+=`<circle cx="130" cy="130" r="28" fill="var(--panel2)" stroke="var(--muted)"/><text x="130" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="var(--pro)">${Z} p⁺</text><text x="130" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="var(--neu)">${N} n⁰</text>`;
+ sh.forEach((c,i)=>{for(let k=0;k<c;k++){const a=(-90+k*360/c+i*14)*Math.PI/180;s+=`<circle cx="${f1(130+R[i]*Math.cos(a))}" cy="${f1(130+R[i]*Math.sin(a))}" r="5.5" fill="var(--ele)" stroke="var(--particle-edge)"/>`}});
+ s+=`<text x="252" y="26" text-anchor="end" font-size="22" font-weight="700" fill="${q>0?'var(--cat)':q<0?'var(--an)':'var(--ink)'}">${e.sym}${sup(q)}</text>`;
+ return s+'</svg>'}
+function lewis(sym,dots,q){let s=`<svg class="lewis" viewBox="0 0 150 90" role="img" aria-label="Lewis diagram of ${sym}${q?sup(q):''} with ${q>0?0:dots} dots">`;
+ const cx=75,cy=47,D=[[0,-24],[24,0],[0,24],[-24,0]];
+ if(q>0){s+=`<text x="${cx}" y="${cy+9}" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">${sym}</text><text x="${cx+22}" y="${cy-8}" font-size="16" font-weight="700" fill="var(--cat)">${sup(q)}</text>`;return s+'</svg>'}
+ const n=q<0?8:dots;for(let side=0;side<4;side++){const cnt=(n>side?1:0)+(n>side+4?1:0),[dx,dy]=D[side];
+  for(let j=0;j<cnt;j++){const o=cnt===2?(j?6:-6):0,x=cx+dx+(side%2===0?o:0),y=cy+dy+(side%2===1?o:0)-1;s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="3.6" fill="var(--ele)"/>`}}
+ s+=`<text x="${cx}" y="${cy+9}" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">${sym}</text>`;
+ if(q<0)s+=`<text x="${cx-40}" y="${cy+12}" font-size="40" fill="var(--muted)">[</text><text x="${cx+30}" y="${cy+12}" font-size="40" fill="var(--muted)">]</text><text x="${cx+44}" y="${cy-14}" font-size="16" font-weight="700" fill="var(--an)">${sup(q)}</text>`;
+ return s+'</svg>'}
+
+
+
+/* ---------- Module 1: bonds vs IMFs ---------- */
+const W1=[[190,70,0],[265,133,-50],[265,231,40]];
+function hbPairs(W,th=80){const out=[];W.forEach((A,i)=>W.forEach((B,j)=>{if(i===j)return;[1,2].forEach(h=>{const H=atomPos('H2O',h,A[0],A[1],A[2]),O=atomPos('H2O',0,B[0],B[1],B[2]),d=Math.hypot(H[0]-O[0],H[1]-O[1]);if(d<120&&!out.some(p=>p.j===i&&p.i===j&&p.d<d))out.push({i,j,H,O,d})})}));
+ // keep the closest H per pair
+ const best={};out.forEach(p=>{const k=p.i+'-'+p.j;if(!best[k]||best[k].d>p.d)best[k]=p});return Object.values(best).filter(p=>p.d<th)}
+const M1Q=[{q:'Which attractions hold hydrogen and oxygen together inside a water molecule?',o:[['Covalent O—H bonds (intramolecular)',1,'Shared electron pairs hold atoms together within the molecule.'],['Hydrogen bonds',0,'Hydrogen bonds are between molecules.'],['London dispersion forces',0,'Those act between molecules.']]},
+ {q:'Which attractions occur between different water molecules?',o:[['Intermolecular forces (mainly hydrogen bonds)',1,'The dashed lines connect separate molecules.'],['Covalent O—H bonds',0,'Covalent bonds are inside each molecule.'],['Ionic bonds',0,'Water molecules are neutral and covalent.']]},
+ {q:'When liquid water boils, which interactions must be overcome for molecules to enter the gas phase?',o:[['The intermolecular attractions between water molecules',1,'Steam is still H₂O molecules; they just move apart.'],['The covalent O—H bonds inside each molecule',0,'Boiling does not split water into H and O.'],['Both, equally',0,'Covalent bonds stay intact during boiling.']]}];
+const m1Done=()=>S.m1.clicked.cov&&S.m1.clicked.imf&&M1Q.every((q,i)=>mcOK(q,S.m1.q,'q'+i));
+let m1msg='';
+function m1(){const st=S.m1,showC=st.show!=='imf',showI=st.show!=='cov',hp=hbPairs(W1);
+ let s=hp.map((p,i)=>`<g class="hit" tabindex="0" role="button" data-hit="imf" data-key="imf${i}" aria-label="Dashed line between two different water molecules">${imfLine(p.H[0],p.H[1],p.O[0],p.O[1],'hb',showI?'':'opacity="0"')}<line x1="${f1(p.H[0])}" y1="${f1(p.H[1])}" x2="${f1(p.O[0])}" y2="${f1(p.O[1])}" stroke="transparent" stroke-width="16"/></g>`).join('');
+ W1.forEach((w,i)=>s+=mol2('H2O',w[0],w[1],{rot:w[2],delta:true,bclick:true,id:i,hideCov:!showC}));
+ return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 1 · 5 min</p><h2>Bonds vs. intermolecular forces</h2><p>An ${T('intramolecular bond')} holds atoms together <b>within</b> a molecule. An ${T('intermolecular force')} is an attraction <b>between</b> separate molecules. Click a line to identify it.</p></div></div>
+ <div class="wide"><div class="card"><div class="chips" role="group" aria-label="Show">${[['cov','Show covalent bonds'],['imf','Show intermolecular attractions'],['both','Show both']].map(([v,l])=>`<button data-show="${v}" aria-pressed="${st.show===v}">${l}</button>`).join('')}</div>
+  <div class="stage"><svg class="big" id="m1svg" viewBox="0 0 480 360" role="group" aria-label="Three water molecules with covalent bonds and hydrogen bonds">${s}</svg></div>
+  ${legendLines}<p class="fb ok" aria-live="polite" id="m1msg">${m1msg}</p>${modelNote}</div>
+ <div class="stack"><div class="card"><h3>Questions</h3>${M1Q.map((q,i)=>mcHTML('q'+i,q,st.q)).join('')}<p class="small muted">Click (or Tab + Enter) at least one solid line and one dashed line: ${st.clicked.cov?'✓':'○'} covalent · ${st.clicked.imf?'✓':'○'} intermolecular</p></div>
+  ${m1Done()?'<div class="note ok"><b>Conclusion:</b> boiling water primarily overcomes intermolecular attractions, not the covalent O—H bonds inside water molecules. Steam is still made of H₂O molecules.</div>':''}
+  <div class="note mis"><b>Misconceptions:</b> intermolecular forces are not the same as covalent bonds, and boiling does not break covalent bonds inside molecules.</div></div></div></section>`}
+function m1w(){const st=S.m1;$$('[data-show]').forEach(b=>b.onclick=()=>{st.show=b.dataset.show;save();show('m1',true)});
+ const hit=g=>{const t=g.dataset.hit;st.clicked[t]=1;save();m1msg=t==='cov'?'Covalent bond (intramolecular): a shared electron pair holding O and H together inside one water molecule.':'Hydrogen bond (intermolecular): an attraction between an H (δ+) on one water molecule and the O (δ−) of a different water molecule.';show('m1',true)};
+ $$('#m1svg .hit').forEach(g=>{g.addEventListener('click',()=>hit(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(g)}})});wireMC($('#views'),st.q,null,()=>show('m1',true))}
+
+/* ---------- Module 2: London dispersion ---------- */
+const M2Q={hal:{q:'Which molecule is expected to experience the strongest London dispersion attractions?',o:[['I₂',1,'Iodine has the largest, most polarizable electron cloud.'],['F₂',0,'F₂ has the smallest electron cloud: the weakest dispersion forces.'],['Cl₂',0,'Cl₂ is smaller than Br₂ and I₂.'],['They are all equal',0,'Cloud size and polarizability increase down the group.']]},
+ st:{q:'All four halogens are nonpolar. Why do they change from gas (F₂, Cl₂) to liquid (Br₂) to solid (I₂) at 25 °C?',o:[['Larger, more polarizable electron clouds → stronger London dispersion forces → harder to separate the molecules',1,'Stronger attractions hold the molecules together at room temperature.'],['Bigger molecules have hydrogen bonds',0,'Halogens have no hydrogen at all.'],['I₂ is polar',0,'All four are nonpolar diatomic molecules.']]},
+ all:{q:'Which molecules have London dispersion forces?',o:[['All atoms and molecules',1,'Every electron cloud can fluctuate.'],['Only nonpolar molecules',0,'Polar molecules have them too.'],['Only large molecules',0,'Even small molecules like CH₄ have them.']]}};
+const HAL=[['F2','gas',-188.1],['Cl2','gas',-34.0],['Br2','liquid',58.8],['I2','solid',184.3]];
+const m2Done=()=>S.m2.seen&&Object.keys(M2Q).every(k=>mcOK(M2Q[k],S.m2.q,k));
+const L2={ph:0,paused:false,app:0};
+function ldfSVG(){const st=S.m2,sh=still()?(Math.cos(L2.ph)>=0?0.8:-0.8):Math.sin(L2.ph),sB=sh*.75,xa=160,xb=330-L2.app*14,cy=110;let s='';
+ const cloud=(x,off)=>`<ellipse cx="${f1(x+off*14)}" cy="${cy}" rx="${f1(60+Math.abs(off)*4)}" ry="${f1(48-Math.abs(off)*3)}" fill="var(--dens)" opacity=".28"/><ellipse cx="${f1(x+off*30)}" cy="${cy}" rx="26" ry="30" fill="var(--dens)" opacity="${f1(Math.abs(off)*.3)}"/>`;
+ s+=cloud(xa,sh)+cloud(xb,sB)+mol2('CH4',xa,cy)+mol2('CH4',xb,cy);
+ const strong=Math.abs(sh)>.45;
+ if(st.tmp&&strong){s+=`<text x="${xa+(sh>0?50:-50)}" y="${cy-56}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--neg)">δ−</text><text x="${xa+(sh>0?-50:50)}" y="${cy-56}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--pos)">δ+</text><text x="${xa}" y="${cy+78}" text-anchor="middle" font-size="12" fill="var(--muted)">temporary dipole</text>`}
+ if(st.ind&&strong){s+=`<text x="${xb+(sB>0?50:-50)}" y="${cy-56}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--neg)">δ−</text><text x="${xb+(sB>0?-50:50)}" y="${cy-56}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--pos)">δ+</text><text x="${xb}" y="${cy+78}" text-anchor="middle" font-size="12" fill="var(--muted)">induced dipole</text>`}
+ if(strong)s+=imfLine(xa+60,cy,xb-60,cy,'ldf')+`<text x="${(xa+xb)/2}" y="${cy-8}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">weak attraction</text>`;
+ return `<svg class="big" viewBox="0 0 490 210" role="img" aria-label="Two methane molecules; electron density shifts, creating a temporary dipole and an induced dipole, and a weak attraction">${s}</svg>`}
+function m2(){const st=S.m2;st.seen=true;
+ return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 2 · 6 min</p><h2>London dispersion forces</h2><p>Methane is nonpolar, yet CH₄ molecules still attract each other. Watch the electron density (grey shading) shift from moment to moment.</p></div></div>
+ <div class="wide"><div class="card"><div class="stage" id="ldfBox">${ldfSVG()}</div>
+  <div class="row"><button class="btn ghost sm" id="ldfPause" aria-pressed="${L2.paused}">${L2.paused?'▶ Resume electron fluctuation':'❚❚ Pause electron fluctuation'}</button><button class="btn ghost sm" id="ldfTmp" aria-pressed="${st.tmp}">Show temporary dipoles</button><button class="btn ghost sm" id="ldfInd" aria-pressed="${st.ind}">Show induced dipoles</button><button class="btn ghost sm" id="ldfReplay">↻ Replay attraction</button>${still()?'<button class="btn ghost sm" id="ldfStep">Next moment ▶</button>':''}</div>
+  <p class="note"><b>London dispersion forces</b> arise from instantaneous fluctuations in electron distribution that create <b>temporary</b> dipoles, which <b>induce</b> dipoles in neighbors. They occur in <b>all</b> atoms and molecules and are the only intermolecular attraction between nonpolar CH₄ molecules. More polarizable (usually larger) electron clouds → stronger dispersion; shape matters too.</p>${modelNote}</div>
+ <div class="stack"><div class="card"><h3>Compare the halogens</h3><div class="halgrid">${HAL.map(([k,stt,bp],i)=>`<div class="hal"><svg viewBox="0 0 130 90" style="width:100%;height:auto" role="img" aria-label="${SUB[k].f} electron cloud"><ellipse cx="65" cy="45" rx="${30+i*9}" ry="${20+i*6}" fill="var(--dens)" opacity=".3"/>${mol2(k,65,45,{sc:.8})}</svg><b>${SUB[k].f}</b><span class="small">${stt} at 25 °C</span><span class="small muted">bp ${fmtT(bp)}</span></div>`).join('')}</div>
+  ${mcHTML('hal',M2Q.hal,st.q)}${mcHTML('st',M2Q.st,st.q)}${mcHTML('all',M2Q.all,st.q)}</div>
+  <div class="note mis"><b>Misconception:</b> London dispersion forces are not only in nonpolar molecules. They are in every atom and molecule.</div></div></div></section>`}
+function m2w(){const st=S.m2;const rd=()=>{const b=$('#ldfBox');if(b)b.innerHTML=ldfSVG()};
+ if(!still())TICK=dt=>{if(!L2.paused){L2.ph+=dt*2.2}if(L2.app>0&&!L2.paused)L2.app=Math.max(0,L2.app-dt*.6);if(!L2.paused)rd()};
+ $('#ldfPause').onclick=()=>{L2.paused=!L2.paused;show('m2',true)};$('#ldfTmp').onclick=()=>{st.tmp=!st.tmp;save();show('m2',true)};$('#ldfInd').onclick=()=>{st.ind=!st.ind;save();show('m2',true)};
+ $('#ldfReplay').onclick=()=>{L2.ph=Math.PI/2;L2.app=1;L2.paused=false;show('m2',true)};const sp=$('#ldfStep');if(sp)sp.onclick=()=>{L2.ph+=Math.PI;rd()};
+ wireMC($('#views'),st.q,null,()=>show('m2',true))}
+
+/* ---------- Module 3: dipole-dipole ---------- */
+const M3Q={cmp:{q:'Which substance has permanent dipole-dipole attractions between its molecules?',o:[['HCl',1,'HCl is polar (Hδ+—Clδ−).'],['Cl₂',0,'Cl₂ is nonpolar: identical atoms, no permanent dipole.'],['Both',0,'Only the polar one has permanent dipoles.']]},
+ only:{q:'Does a polar molecule have ONLY dipole-dipole attractions?',o:[['No. Polar molecules also have London dispersion forces.',1,'Dispersion forces are present in all molecules.'],['Yes',0,'Every molecule also has London dispersion forces.']]}};
+const m3Done=()=>S.m3.seen.att&&S.m3.seen.rep&&Object.keys(M3Q).every(k=>mcOK(M3Q[k],S.m3.q,k));
+function ddState(){const st=S.m3,xa=240-st.dist/2,xb=240+st.dist/2,ra=st.rotA,rb=st.rotB;const endA=ra===0?'Cl':'H',endB=rb===0?'H':'Cl';// facing ends
+ const facing=(endA==='Cl'&&endB==='H')||(endA==='H'&&endB==='Cl')?'att':'rep';return {xa,xb,ra,rb,endA,endB,facing,close:st.dist<=190}}
+function ddSVG(){const d=ddState();let s=mol2('HCl',d.xa,100,{rot:d.ra,delta:1})+mol2('HCl',d.xb,100,{rot:d.rb,delta:1});
+ const aEnd=d.ra===0?atomPos('HCl',1,d.xa,100,d.ra):atomPos('HCl',0,d.xa,100,d.ra),bEnd=d.rb===0?atomPos('HCl',0,d.xb,100,d.rb):atomPos('HCl',1,d.xb,100,d.rb);
+ if(d.close){s+=imfLine(aEnd[0]+16,100,bEnd[0]-16,100,d.facing==='att'?'dd':'rep');s+=`<text x="240" y="${d.facing==='att'?60:58}" text-anchor="middle" font-size="14" font-weight="700" fill="${d.facing==='att'?'var(--pos)':'var(--no)'}">${d.facing==='att'?'attraction: δ+ near δ−':'repulsion: like charges face each other'}</text>`}
+ else s+=`<text x="240" y="60" text-anchor="middle" font-size="13" fill="var(--muted)">move the molecules closer</text>`;
+ return `<svg class="big" viewBox="0 0 480 180" role="img" aria-label="Two HCl molecules: ${d.endA} end of left molecule faces ${d.endB} end of right molecule; ${d.close?(d.facing==='att'?'attractive':'repulsive'):'too far apart'}">${s}</svg>`}
+function m3(){const st=S.m3,d=ddState();if(d.close)st.seen[d.facing]=1;
+ return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 3 · 6 min</p><h2>Dipole-dipole attractions</h2><p>HCl is polar: Hδ+ — Clδ−. Turn and move the two molecules. Opposite partial charges attract; like partial charges repel.</p></div></div>
+ <div class="wide"><div class="card"><div class="stage" id="ddBox">${ddSVG()}</div>
+  <div class="row"><button class="btn ghost sm" id="rotA">↻ Turn left molecule</button><button class="btn ghost sm" id="rotB">↻ Turn right molecule</button></div>
+  <label class="fld" style="max-width:360px">Distance between molecules<input type="range" id="ddDist" min="130" max="300" value="${st.dist}" aria-label="Distance between the molecules"></label>
+  <p class="small">${st.seen.att?'✓':'○'} found an attractive orientation · ${st.seen.rep?'✓':'○'} found a repulsive orientation</p>
+  <p class="note"><b>Dipole-dipole attractions</b> occur between molecules with permanent dipoles. They depend on polarity and orientation. Polar molecules <b>also</b> have London dispersion forces.</p>${modelNote}</div>
+ <div class="stack"><div class="card"><h3>HCl vs. Cl₂</h3><svg viewBox="0 0 360 90" style="width:100%;height:auto" role="img" aria-label="HCl with partial charges and Cl2 without">${mol2('HCl',90,50,{delta:1})+mol2('Cl2',270,50)}<text x="90" y="86" text-anchor="middle" font-size="12" fill="var(--muted)">polar</text><text x="270" y="86" text-anchor="middle" font-size="12" fill="var(--muted)">nonpolar</text></svg>${mcHTML('cmp',M3Q.cmp,st.q)}${mcHTML('only',M3Q.only,st.q)}</div>
+  <div class="note mis"><b>Misconception:</b> polar molecules don't experience only dipole-dipole attractions; London dispersion is always there too.</div></div></div></section>`}
+function m3w(){const st=S.m3;const rd=()=>{const d=ddState();if(d.close){st.seen[d.facing]=1;save()}$('#ddBox').innerHTML=ddSVG()};
+ $('#rotA').onclick=()=>{st.rotA=st.rotA===0?180:0;save();show('m3',true)};$('#rotB').onclick=()=>{st.rotB=st.rotB===0?180:0;save();show('m3',true)};
+ $('#ddDist').oninput=e=>{st.dist=+e.target.value;save();rd()};$('#ddDist').onchange=()=>show('m3',true);wireMC($('#views'),st.q,null,()=>show('m3',true))}
+
+/* ---------- Module 4: hydrogen bonding ---------- */
+const F4=[[100,85,0],[175,148,-50],[175,246,40]];
+const CLS4=['H2O','NH3','HF','HCl','CH4'];
+const M4Q={bp:{q:'Water boils at 100 °C but H₂S boils at −60 °C, even though H₂S molecules are heavier. Why?',o:[['Water molecules form hydrogen bonds (H bonded to O), so much more energy is needed to separate them; H₂S cannot hydrogen-bond like this.',1,'Sulfur is not N, O, or F, so H₂S has only dipole-dipole and dispersion forces.'],['Water molecules are bigger.',0,'H₂S is actually heavier; size alone would predict the opposite.'],['Boiling breaks the O—H bonds.',0,'Boiling separates whole molecules.'],['H₂S is nonpolar.',0,'H₂S is slightly polar; the big difference is hydrogen bonding.']]}};
+const m4Done=()=>S.m4.hb&&S.m4.clsChk&&CLS4.every(k=>(S.m4.cls[k]==='y')===SUB[k].hb)&&S.m4.seenSt.low&&S.m4.seenSt.high&&mcOK(M4Q.bp,S.m4.q,'bp');
+function wSVG(){const st=S.m4,W=[...F4,[st.wx,st.wy,200]],hp=hbPairs(W,90),drag=hp.filter(p=>p.i===3||p.j===3);let s='';
+ hp.forEach(p=>s+=imfLine(p.H[0],p.H[1],p.O[0],p.O[1],'hb'));W.forEach((w,i)=>s+=mol2('H2O',w[0],w[1],{rot:w[2],delta:true}));
+ s+=`<g class="dragw" tabindex="0" role="button" data-key="dragw" aria-label="Movable water molecule. Drag it, or use arrow keys. ${drag.length?drag.length+' hydrogen bond'+(drag.length>1?'s':'')+' formed.':'No hydrogen bonds yet.'}"><circle cx="${st.wx}" cy="${st.wy}" r="44" fill="transparent" stroke="var(--accent)" stroke-dasharray="3 5"/></g>`;
+ if(drag.length)s+=`<text x="${st.wx}" y="${st.wy-52}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">hydrogen bond formed!</text>`;
+ return {svg:`<svg class="big" id="wsvg" viewBox="0 0 480 360" role="group" aria-label="Water molecules: drag the outlined molecule to form hydrogen bonds">${s}</svg>`,n:drag.length}}
+function stSVG(v){const lvl=90,sink=v<35,dip=sink?0:(1-v/100)*16;let s=`<rect x="20" y="${lvl}" width="320" height="110" fill="var(--waterc)" stroke="var(--line)"/>`;
+ for(let i=0;i<14;i++){const x=34+i*22.5,y=lvl+6+(Math.abs(x-180)<40?dip*(1-Math.abs(x-180)/40):0);s+=`<circle cx="${x}" cy="${f1(y)}" r="7" fill="var(--dens)" opacity=".7"/>`;if(v>5)s+=`<line x1="${x}" y1="${f1(y+8)}" x2="${x}" y2="${f1(y+8+v*.22)}" stroke="var(--accent)" stroke-width="2"/><path d="M${x},${f1(y+12+v*.22)} l-4,-6 h8 z" fill="var(--accent)"/>`}
+ for(let r=0;r<3;r++)for(let i=0;i<14;i++)s+=`<circle cx="${45+i*22.5+(r%2)*6}" cy="${lvl+42+r*24}" r="7" fill="var(--dens)" opacity=".35"/>`;
+ const cy=sink?lvl+98:lvl-6+dip;s+=`<rect x="150" y="${f1(cy)}" width="60" height="7" rx="3.5" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="180" y="${f1(sink?lvl+90:cy-8)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">paper clip</text>`;
+ return `<svg viewBox="0 0 360 210" style="width:100%;height:auto" role="img" aria-label="Water surface model at attraction strength ${v}: the paper clip ${sink?'sinks':'rests on the surface'}">${s}</svg>`}
+function m4(){const st=S.m4,w=wSVG();if(w.n)st.hb=true;const v=st.st;if(v<35)st.seenSt.low=1;if(v>=60)st.seenSt.high=1;const ok=st.clsChk&&CLS4.every(k=>(st.cls[k]==='y')===SUB[k].hb);
+ return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 4 · 7 min</p><h2>Hydrogen bonding</h2><p>A ${T('hydrogen bond')} forms when an H covalently bonded to <b>N, O, or F</b> is attracted to a lone-pair N, O, or F atom on a <b>neighboring</b> molecule. It is not the covalent O—H bond inside a molecule.</p></div></div>
+ <div class="wide"><div class="card"><h3>A: Build hydrogen bonds in water</h3><div class="stage" id="wbox">${w.svg}</div>${legendLines}<p class="small">${st.hb?'✓ You formed a hydrogen bond. Notice: solid O—H covalent bonds inside each molecule, dashed hydrogen bonds between molecules.':'Drag the outlined water molecule so one of its H atoms (δ+) gets near the O (δ−) of another molecule.'}</p>
+  <div class="row"><button class="btn ghost sm" id="wreset">Reset position</button></div></div>
+ <div class="stack"><div class="card"><h3>B: Which pure substances hydrogen-bond?</h3><div class="stack" style="gap:6px">${CLS4.map(k=>`<div class="sortrow ${st.clsChk?((st.cls[k]==='y')===SUB[k].hb?'ok':'no'):''}"><span><b>${SUB[k].f}</b> <span class="small muted">${SUB[k].n}</span></span><select data-cls="${k}" aria-label="${SUB[k].f}: hydrogen bonding?"><option value="">Choose…</option><option value="y" ${st.cls[k]==='y'?'selected':''}>Hydrogen bonding</option><option value="n" ${st.cls[k]==='n'?'selected':''}>No hydrogen bonding</option></select></div>`).join('')}</div>
+  <div class="row"><button class="btn sm" id="clsChk">Check</button><span class="fb ${st.clsChk?(ok?'ok':'no'):''}">${st.clsChk?(ok?'Correct: H₂O, NH₃ and HF have H bonded to O, N or F.':'Look for H bonded directly to N, O, or F.'):''}</span></div>${hint('m4cls','HCl has H bonded to Cl (not N, O, F). CH₄ has H bonded to C.')}</div>
+  <div class="note mis"><b>Misconceptions:</b> not every molecule with hydrogen forms hydrogen bonds. And hydrogen bonds overlap in strength with other forces; they are not always stronger than every other interaction.</div></div></div>
+ <div class="grid2"><div class="card"><h3>C: Surface tension</h3><div class="stage">${stSVG(v)}</div><label class="fld">Strength of attraction between molecules: <output>${v}</output><input type="range" id="stR" min="0" max="100" value="${v}"></label>
+  <p class="small">${v<35?'Weak attractions: the surface “skin” breaks and the paper clip sinks.':'Strong attractions pull surface molecules inward and together, making a skin that supports the paper clip.'} ${st.seenSt.low&&st.seenSt.high?'✓':'(Try both weak and strong.)'}</p><p class="small muted">Illustrative model. Hydrogen bonding makes an important contribution to water's unusually high surface tension.</p></div>
+ <div class="card"><h3>D: Water vs. hydrogen sulfide</h3><div class="stack" style="gap:6px">${['H2O','H2S'].map(k=>`<div class="mpbar"><span><b>${SUB[k].f}</b></span><div class="tr"><i style="width:${((SUB[k].bp+200)/320*100).toFixed(1)}%;background:${k==='H2O'?'var(--accent)':'var(--pos)'}"></i></div><span class="eq small">${fmtT(SUB[k].bp)}</span></div>`).join('')}</div>${mcHTML('bp',M4Q.bp,st.q)}<p class="small muted">Molecular mass, polarizability, and other interactions also affect boiling points.</p></div></div></section>`}
+function m4w(){const st=S.m4,svg=$('#wsvg');const rd=()=>{const w=wSVG();if(w.n&&!st.hb){st.hb=true;save();show('m4',true);return}$('#wbox').innerHTML=w.svg;wire()};
+ function wire(){const sv=$('#wsvg');let dg=null;const toSvg=e=>{const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse())};
+  sv.addEventListener('pointerdown',e=>{if(!e.target.closest('.dragw'))return;e.preventDefault();const p=toSvg(e);dg={dx:p.x-st.wx,dy:p.y-st.wy};try{sv.setPointerCapture(e.pointerId)}catch(x){}});
+  sv.addEventListener('pointermove',e=>{if(!dg)return;const p=toSvg(e);st.wx=clamp(p.x-dg.dx,40,440);st.wy=clamp(p.y-dg.dy,40,320);save();rd()});sv.addEventListener('pointerup',()=>{dg=null});
+  const g=$('.dragw',sv);g.addEventListener('keydown',e=>{const m={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,-15],ArrowDown:[0,15]}[e.key];if(!m)return;e.preventDefault();st.wx=clamp(st.wx+m[0],40,440);st.wy=clamp(st.wy+m[1],40,320);save();rd();const g2=$('#wsvg .dragw');if(g2)g2.focus()})}
+ wire();$('#wreset').onclick=()=>{st.wx=400;st.wy=110;save();show('m4',true)};
+ $$('[data-cls]').forEach(s=>s.onchange=()=>{st.cls[s.dataset.cls]=s.value;st.clsChk=false;save()});$('#clsChk').onclick=()=>{st.clsChk=true;save();show('m4',true)};
+ $('#stR').oninput=e=>{st.st=+e.target.value;save();show('m4',true);const r=$('#stR');if(r)r.focus()};wireMC($('#views'),st.q,null,()=>show('m4',true))}
+
+/* ---------- Module 5: properties ---------- */
+const LIB=['CH4','HCl','NH3','H2O','CO2','HF','H2S','Cl2','I2','F2','Br2'];
+const ORD=['CH4','HCl','NH3','H2O'];
+const DOM5=()=>[...['CH4','HCl','H2O','NH3','CO2','HF'],...(S.level===4?['H2S','Br2']:[])];
+const M5Q={ord:{q:'How do intermolecular attractions help explain the boiling-point order CH₄ < HCl < NH₃ < H₂O?',o:[['Stronger overall attractions between molecules need more energy (higher temperature) to separate them: CH₄ has only dispersion, HCl adds dipole-dipole, NH₃ and H₂O hydrogen-bond (water most extensively).',1,'Molecular size, shape, and polarizability also play a role, so this is a trend, not a strict rule.'],['Heavier molecules always boil higher.',0,'H₂O (18) boils far higher than HCl (36.5).'],['Boiling breaks covalent bonds, and H₂O has the strongest.',0,'Boiling separates molecules; covalent bonds stay intact.']]},
+ ev:{q:'How does increasing intermolecular attraction affect evaporation under otherwise identical conditions?',o:[['Stronger attractions reduce volatility and slow evaporation.',1,'Fewer surface molecules have enough energy to escape their neighbors.'],['Stronger attractions speed up evaporation.',0,'Watch the counter: the stronger-attraction liquid loses fewer molecules.'],['Attraction has no effect.',0,'Compare the two beakers.']]}};
+const ordOK=()=>S.m5.order.every((k,i)=>k===ORD[i]);
+const domOK=()=>DOM5().every(k=>S.m5.dom[k]===dom(k));
+const m5Done=()=>S.m5.ordChk&&ordOK()&&mcOK(M5Q.ord,S.m5.q,'ord')&&S.m5.evDone&&mcOK(M5Q.ev,S.m5.q,'ev')&&S.m5.domChk&&domOK();
+function pairSVG(k){const s0=SUB[k],d=dom(k),lin=['HCl','HF','F2','Cl2','Br2','I2','CO2'].includes(k);let s='',xa=165,xb=d==='hb'?305:325,ra=0,rb=0;
+ if(k==='H2O'){rb=200}else if(k==='NH3'){rb=180}else if(k==='HCl'||k==='HF'){ra=0;rb=0}
+ s+=`<ellipse cx="${xa}" cy="100" rx="70" ry="52" fill="var(--dens)" opacity=".15"/><ellipse cx="${xb}" cy="100" rx="70" ry="52" fill="var(--dens)" opacity=".15"/>`+mol2(k,xa,100,{rot:ra,delta:s0.pol})+mol2(k,xb,100,{rot:rb,delta:s0.pol});
+ let a,b,lab;if(d==='hb'){const hi=k==='HF'?0:k==='NH3'?2:2,ac=k==='HF'?1:0;a=atomPos(k,hi,xa,100,ra);b=atomPos(k,ac,xb,100,rb);lab=`${k==='H2O'?'O–H⋯O':k==='NH3'?'N–H⋯N':'F–H⋯F'} hydrogen bond`}
+ else if(d==='dd'){a=atomPos(k,1,xa,100,ra);b=atomPos(k,0,xb,100,rb);lab='dipole-dipole (δ− ⋯ δ+)'}else{a=[xa+45,100];b=[xb-45,100];lab='London dispersion only'}
+ s+=imfLine(a[0]+(d==='hb'?4:14),a[1],b[0]-(d==='hb'?14:14),b[1],d)+`<text x="245" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="${d==='hb'?'var(--accent)':d==='dd'?'var(--pos)':'var(--muted)'}">${lab}</text>`;
+ return `<svg class="big" viewBox="0 0 490 190" role="img" aria-label="Two ${s0.n} molecules attracted by ${lab}">${s}</svg>`}
+/* evaporation simulator */
+let EV=null;
+function rng(seed){let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+function evInit(){const mk=(seed)=>{const r=rng(seed);return {r,p:[...Array(40)].map((_,i)=>({x:16+(i%10)*17+r()*6,y:118+Math.floor(i/10)*20+r()*6,vy:0,gone:false,esc:false})),esc:0}};EV={t:0,run:false,A:mk(7),B:mk(7),dur:15}}
+function evStep(dt){[['A',S.m5.evA],['B',S.m5.evB]].forEach(([k,attr])=>{const L=EV[k],pEsc=0.9*Math.exp(-attr/18)*dt;L.p.forEach(q=>{if(q.gone)return;if(q.esc){q.y-=95*dt;q.x+=(L.r()-.5)*40*dt;if(q.y<-10){q.gone=true}return}q.x+=(L.r()-.5)*80*dt;q.y+=(L.r()-.5)*80*dt;q.x=clamp(q.x,12,188);q.y=clamp(q.y,112,196);
+  const top=Math.min(...L.p.filter(z=>!z.esc&&!z.gone).map(z=>z.y));if(q.y<=top+12&&L.r()<pEsc){q.esc=true;L.esc++}})});EV.t+=dt;if(EV.t>=EV.dur){EV.run=false;if(Math.abs(S.m5.evA-S.m5.evB)>=30){S.m5.evDone=true;save()}}}
+function evSVG(){const one=(k,label,attr,ox)=>{const L=EV[k],left=L.p.filter(q=>!q.esc&&!q.gone).length;let s=`<g transform="translate(${ox},0)"><rect x="8" y="104" width="186" height="98" fill="var(--waterc)" stroke="var(--line)"/><path d="M8,40 V202 H194 V40" fill="none" stroke="var(--muted)" stroke-width="2"/>`;
+ L.p.forEach(q=>{if(q.gone)return;s+=`<circle cx="${f1(q.x)}" cy="${f1(q.y)}" r="6" fill="${q.esc?'var(--accent)':'var(--dens)'}" opacity="${q.esc?.9:.75}"/>`});
+ return s+`<text x="100" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${label}: attraction ${attr}</text><text x="100" y="222" text-anchor="middle" font-size="12" fill="var(--muted)">escaped ${L.esc} · remaining ${left}</text></g>`};
+ return `<svg class="big" viewBox="0 0 420 232" role="img" aria-label="Evaporation: liquid A lost ${EV.A.esc} molecules, liquid B lost ${EV.B.esc} molecules after ${EV.t.toFixed(0)} seconds">${one('A','Liquid A',S.m5.evA,0)+one('B','Liquid B',S.m5.evB,214)}<text x="210" y="12" text-anchor="middle" font-size="11" fill="var(--muted)">same temperature · same number of particles · t = ${EV.t.toFixed(1)} s</text></svg>`}
+function m5(){const st=S.m5,k=st.sel,s0=SUB[k];if(!EV)evInit();const mn=-200,mxv=200,ok=st.ordChk&&ordOK();
+ return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 5 · 8 min</p><h2>Intermolecular forces and physical properties</h2><p>Use structure and intermolecular attractions to explain boiling points and evaporation.</p></div></div>
+ <div class="wide"><div class="card"><h3>Molecular Attraction Explorer</h3><div class="chips" role="group" aria-label="Molecule library">${LIB.map(x=>`<button data-sel="${x}" aria-pressed="${x===k}">${SUB[x].f}</button>`).join('')}</div>
+  <div class="stage">${pairSVG(k)}</div>${legendLines}
+  <div class="readout"><div class="ro"><span>Formula</span><b>${s0.f}</b></div><div class="ro"><span>Polarity</span><b style="font-size:.95rem">${s0.pol?'polar':'nonpolar'}</b></div><div class="ro"><span>Normal boiling point</span><b style="font-size:.95rem">${fmtT(s0.bp)}${s0.note?'*':''}</b></div><div class="ro"><span>State at 25 °C</span><b style="font-size:.8rem">${s0.state}</b></div></div>
+  <p class="small"><b>IMFs present:</b> ${imfs(k).map(x=>`<span class="badge">${x}</span>`).join(' ')}${s0.note?` <span class="muted">*${s0.note}</span>`:''}</p></div>
+ <div class="stack"><div class="card"><h3>A: Order by boiling point (lowest first)</h3><ol class="ordlist">${st.order.map((x,i)=>`<li><b>${SUB[x].f}</b> <span class="small muted">${SUB[x].pol?'polar':'nonpolar'}</span><span><button class="cb" data-up="${i}" ${i===0?'disabled':''} aria-label="Move ${SUB[x].f} up">↑</button><button class="cb" data-dn="${i}" ${i===st.order.length-1?'disabled':''} aria-label="Move ${SUB[x].f} down">↓</button></span></li>`).join('')}</ol>
+  <div class="row"><button class="btn sm" id="ordChk">Check order</button><span class="fb ${st.ordChk?(ok?'ok':'no'):''}">${st.ordChk?(ok?'Correct!':'Not yet. Think about which forces each substance has.'):''}</span></div>
+  ${ok?`<div class="stack" style="gap:6px">${ORD.map(x=>`<div class="mpbar"><span><b>${SUB[x].f}</b></span><div class="tr"><i style="width:${((SUB[x].bp-mn)/(mxv-mn)*100).toFixed(1)}%;background:${dom(x)==='hb'?'var(--accent)':dom(x)==='dd'?'var(--pos)':'var(--muted)'}"></i></div><span class="eq small">${fmtT(SUB[x].bp)}</span></div>`).join('')}</div>${mcHTML('ord',M5Q.ord,st.q)}<p class="note mis small">Not caused by IMF category alone: size, polarizability, shape, and the overall strength of attractions all matter. Larger molecules don't always boil higher.</p>`:''}</div></div></div>
+ <div class="grid2"><div class="card"><h3>B: Evaporation simulator</h3><div class="stage" id="evBox">${evSVG()}</div>
+  <div class="fields"><label class="fld">Liquid A attraction: <output>${st.evA}</output><input type="range" id="evA" min="0" max="100" value="${st.evA}"></label><label class="fld">Liquid B attraction: <output>${st.evB}</output><input type="range" id="evB" min="0" max="100" value="${st.evB}"></label></div>
+  <div class="row"><button class="btn sm" id="evGo">${EV.run?'❚❚ Pause':EV.t>=EV.dur?'↻ Run again':'▶ Run 15 s'}</button><button class="btn ghost sm" id="evReset">Reset</button></div>
+  ${mcHTML('ev',M5Q.ev,st.q)}<p class="small muted">Simplified model: same temperature and particle count; only the attraction differs. ${st.evDone?'✓ Run complete.':'Run it with the two attractions at least 30 apart.'}</p></div>
+ <div class="card"><h3>C: Strongest characteristic IMF</h3><div class="stack" style="gap:6px">${DOM5().map(x=>`<div class="sortrow ${st.domChk?(st.dom[x]===dom(x)?'ok':'no'):''}"><span><b>${SUB[x].f}</b></span><select data-dom="${x}" aria-label="${SUB[x].f}: strongest characteristic IMF"><option value="">Choose…</option>${Object.entries(DOMN).map(([v,l])=>`<option value="${v}" ${st.dom[x]===v?'selected':''}>${l}</option>`).join('')}</select></div>`).join('')}</div>
+  <div class="row"><button class="btn sm" id="domChk">Check</button><span class="fb ${st.domChk?(domOK()?'ok':'no'):''}">${st.domChk?(domOK()?'Correct!':'Check the red rows: polar? H bonded to N, O, or F?'):''}</span></div>
+  <p class="note small"><b>Remember:</b> London dispersion forces are present in <b>every</b> one of these substances, even when another force is the strongest characteristic type.</p></div></div></section>`}
+function m5w(){const st=S.m5;$$('[data-sel]').forEach(b=>b.onclick=()=>{st.sel=b.dataset.sel;save();show('m5',true)});
+ $$('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[st.order[i-1],st.order[i]]=[st.order[i],st.order[i-1]];st.ordChk=false;save();show('m5',true)});
+ $$('[data-dn]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dn;[st.order[i+1],st.order[i]]=[st.order[i],st.order[i+1]];st.ordChk=false;save();show('m5',true)});
+ $('#ordChk').onclick=()=>{st.ordChk=true;save();show('m5',true)};
+ const rd=()=>{const b=$('#evBox');if(b)b.innerHTML=evSVG()};
+ ['evA','evB'].forEach(id=>$('#'+id).onchange=e=>{st[id]=+e.target.value;evInit();save();show('m5',true)});
+ $('#evGo').onclick=()=>{if(EV.t>=EV.dur)evInit();if(still()){while(EV.t<EV.dur){EV.run=true;evStep(.05)}EV.run=false;show('m5',true);return}EV.run=!EV.run;show('m5',true)};
+ $('#evReset').onclick=()=>{evInit();show('m5',true)};
+ TICK=EV.run?dt=>{if(!EV.run)return;evStep(dt);rd();if(!EV.run)show('m5',true)}:null;
+ $$('[data-dom]').forEach(s=>s.onchange=()=>{st.dom[s.dataset.dom]=s.value;st.domChk=false;save()});$('#domChk').onclick=()=>{st.domChk=true;save();show('m5',true)};
+ wireMC($('#views'),st.q,null,()=>show('m5',true))}
+
+/* ---------- Module 6: IMF detective (mastery) ---------- */
+const AQ=[{c:'IMF types',q:'Which intermolecular force occurs in all molecules?',o:['London dispersion forces','Dipole-dipole attractions','Hydrogen bonding','Covalent bonding'],x:'Every electron cloud can fluctuate, so all molecules have dispersion forces.'},
+ {c:'IMF types',q:'What type of intermolecular attraction occurs between polar HCl molecules?',o:['Dipole-dipole attractions, in addition to London dispersion','Only London dispersion','Hydrogen bonding','Ionic bonding'],x:'HCl is polar (permanent dipole) but H is bonded to Cl, not N/O/F.'},
+ {c:'Hydrogen bonding',q:'What is the strongest characteristic intermolecular force among water molecules?',o:['Hydrogen bonding','London dispersion','Dipole-dipole only','Covalent O—H bonds'],x:'H bonded to O in one molecule attracts O of another: hydrogen bonding.'},
+ {c:'Hydrogen bonding',q:'Which molecule exhibits hydrogen bonding in its pure substance?',o:['NH₃','CH₄','HCl','CO₂'],x:'NH₃ has H bonded to N, and N has a lone pair.'},
+ {c:'IMF types',q:'Why does I₂ generally have stronger London dispersion forces than F₂?',o:['I₂ has a larger, more polarizable electron cloud.','I₂ is polar.','I₂ forms hydrogen bonds.','F₂ has no electrons.'],x:'Bigger, more easily distorted electron clouds → stronger dispersion.'},
+ {c:'Properties',q:'Which substance has the higher normal boiling point: H₂O or H₂S?',o:['H₂O','H₂S','They are the same'],x:'Water hydrogen-bonds (100 °C); H₂S does not (−60 °C).'},
+ {c:'Bonds vs IMFs',q:'When liquid water boils, are the O—H covalent bonds broken?',o:['No. Intermolecular attractions are overcome enough for water molecules to separate into the gas phase.','Yes, water splits into H₂ and O₂.','Yes, but they re-form instantly.','Only half of them break.'],x:'Steam is intact H₂O molecules.'},
+ {c:'IMF types',q:'Which interaction exists between two ordinary nonpolar methane molecules?',o:['London dispersion forces','Dipole-dipole attractions','Hydrogen bonding','No attraction at all'],x:'Nonpolar molecules still have dispersion forces.'},
+ {c:'Properties',q:'What happens to the tendency to evaporate as intermolecular attractions become stronger (otherwise comparable conditions)?',o:['It generally decreases.','It increases.','It stays the same.'],x:'Stronger attractions hold surface molecules back: lower volatility.'},
+ {c:'IMF types',q:'A molecule is polar but does not contain H bonded to N, O, or F. Which characteristic intermolecular attraction is expected between its molecules?',o:['Dipole-dipole attractions, along with London dispersion','Hydrogen bonding','Only London dispersion','Ionic attraction'],x:'Polar → permanent dipoles; no N/O/F–H → no hydrogen bonding.'}];
+const mastery=c=>c>=9?'Mastery':c>=7?'Proficient':c>=5?'Approaching':'Developing';
+function m6(){const st=S.m6,res=st.res,sub=st.sub;
+ const cards=AQ.map((q,i)=>{const v=st.a[i],lock=res&&res[i],dis=sub||lock?'disabled':'',cls=sub&&res?(res[i]?'ok':'no'):'';
+  return `<div class="fq ${cls}"><div class="qh"><span class="qn">Challenge ${i+1} · ${q.c}</span>${sub&&res?`<span class="badge ${res[i]?'ok':'no'}">${res[i]?'correct':'missed'}</span>`:''}</div><p>${q.q}</p>${sshuf(q.o.length,'a6'+i).map(j=>`<label class="opt"><input type="radio" name="a6${i}" data-a6="${i}" value="${j}" ${String(v)===String(j)?'checked':''} ${dis}><span>${q.o[j]}</span></label>`).join('')}${sub&&res&&!res[i]?`<p class="exp">${q.x}</p>`:''}</div>`}).join('');
+ const c=res?res.filter(Boolean).length:0,review=res?[...new Set(AQ.filter((q,i)=>!res[i]).map(q=>q.c))]:[];
+ return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 6 · 8 min</p><h2>IMF Detective: What Holds the Molecules Together?</h2><p>Ten Regents-style challenges, answered independently. Explanations appear after you submit.</p></div></div>
+ ${sub&&res?`<div class="card"><div class="row" style="justify-content:space-between"><div><p class="scoreline">${c}/10 · ${c*10}%</p><p><b>${mastery(c)}</b>${st.first!=null&&st.first!==c?` · first try ${st.first}/10`:''}</p>${review.length?`<p>Review: <b>${review.join(', ')}</b></p>`:''}</div><div class="row">${c<10?'<button class="btn" id="retry">Retry missed challenges</button>':''}<button class="btn ghost" id="printB">Print summary</button></div></div></div>`:''}
+ <div class="stack">${cards}</div>${!sub?`<div class="row"><button class="btn" id="aSubmit">Submit answers</button><span class="fb no" id="aMsg"></span></div>`:''}
+ ${sub&&res?`<div class="card"><h3>Results summary</h3><label class="fld" style="max-width:320px">Your name<input id="nameIn" value="${esc(S.name)}" autocomplete="off"></label><textarea id="report" readonly aria-label="Results summary">${esc(report())}</textarea><div class="row"><button class="btn ghost" id="copyR">Copy summary</button><span class="small" id="copyMsg" aria-live="polite"></span></div></div>`:''}</section>`}
+function report(){const st=S.m6,res=st.res||[],c=res.filter(Boolean).length,L=['','Beginning','Developing','Approaching','Proficient'][S.level];
+ return `Intermolecular Forces Lab: results\nName: ${S.name||'(not entered)'}\nClass mode: ${S.mode===30?'30-minute':'40-minute + extension'} · Level: ${L}\n\nModules\n${visMods().filter(m=>m[0]!=='m6').map(([k,t])=>`${t}: ${DONE[k]()?'complete':'not yet'}`).join('\n')}\n\nIMF Detective: ${c}/10 (${c*10}%) · ${mastery(c)}${st.first!=null?` · first try ${st.first}/10`:''}\nReview: ${[...new Set(AQ.filter((q,i)=>!res[i]).map(q=>q.c))].join(', ')||'none'}`}
+function m6w(){const st=S.m6;$$('[data-a6]').forEach(i=>i.onchange=()=>{st.a[i.dataset.a6]=+i.value;save()});
+ const sb=$('#aSubmit');if(sb)sb.onclick=()=>{const miss=AQ.map((q,i)=>st.a[i]==null?i+1:null).filter(Boolean);if(miss.length){$('#aMsg').textContent='Answer every challenge first (missing: '+miss.join(', ')+').';return}st.res=AQ.map((q,i)=>st.a[i]===0);if(st.first==null)st.first=st.res.filter(Boolean).length;st.sub=true;save();show('m6',true)};
+ const rt=$('#retry');if(rt)rt.onclick=()=>{st.res.forEach((r,i)=>{if(!r)delete st.a[i]});st.sub=false;save();show('m6',true)};const pb=$('#printB');if(pb)pb.onclick=()=>window.print();
+ const ni=$('#nameIn');if(ni)ni.oninput=()=>{S.name=ni.value;save();$('#report').value=report()};
+ const cp=$('#copyR');if(cp)cp.onclick=()=>{const tx=$('#report'),ok=()=>$('#copyMsg').textContent='Copied.',bad=()=>{tx.focus();tx.select();$('#copyMsg').textContent='Press Ctrl+C (⌘C) to copy.'};try{navigator.clipboard.writeText(tx.value).then(ok,bad)}catch(e){bad()}}}
+
+/* ---------- Extension: like dissolves like ---------- */
+const MIX=[{k:'we',a:'Water',b:'Ethanol',mix:true,t:'Both are polar and can hydrogen-bond, so water–ethanol attractions are similar to water–water and ethanol–ethanol attractions: they mix completely.'},{k:'wo',a:'Water',b:'Oil',mix:false,t:'Water molecules hydrogen-bond strongly to each other; nonpolar oil can only offer dispersion forces, so water stays with water and two layers form.'},{k:'ho',a:'Hexane',b:'Oil',mix:true,t:'Both are nonpolar with London dispersion forces, so they mix.'}];
+const mxDone=()=>MIX.every(m=>S.mx.rev[m.k]);
+function mixSVG(m,rev){let s=`<path d="M30,20 V150 H170 V20" fill="none" stroke="var(--muted)" stroke-width="2"/>`;const r=rng(m.k.charCodeAt(0)*31+m.k.charCodeAt(1));
+ for(let i=0;i<36;i++){const isA=i%2===0;let x=40+r()*120,y;if(!rev){y=isA?110+r()*35:40+r()*35}else if(m.mix){y=40+r()*105}else{y=isA?100+r()*45:40+r()*50}s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="5" fill="${isA?'var(--dens)':'var(--pos)'}" opacity="${isA?.7:.85}"/>`}
+ if(!rev)s+=`<line x1="30" y1="${f1(92)}" x2="170" y2="92" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+ return `<svg viewBox="0 0 200 165" style="width:100%;max-width:220px;height:auto" role="img" aria-label="${m.a} and ${m.b} ${rev?(m.mix?'mixed':'in two layers'):'before mixing'}">${s}</svg>`}
+function mx(){const st=S.mx;return `<section><div class="shead"><div class="t"><p class="eyebrow">Optional extension · 5 min</p><h2>Intermolecular forces and solubility</h2><p><b>“Like dissolves like”</b> is a useful guideline (not a law): substances with similar intermolecular forces tend to mix. Solubility really depends on the balance of solute–solute, solvent–solvent, and solute–solvent attractions, plus entropy and temperature.</p></div></div>
+ <div class="condgrid">${MIX.map(m=>{const p=st.pred[m.k],r=st.rev[m.k],ok=r&&(p==='y')===m.mix;return `<div class="cond ${r?(ok?'ok':'no'):''}"><b>${m.a} + ${m.b}</b>${mixSVG(m,r)}<div class="keyrow"><span><i style="background:var(--dens)"></i>${m.a}</span><span><i style="background:var(--pos)"></i>${m.b}</span></div><label class="fld">Prediction<select data-pred="${m.k}" ${r?'disabled':''}><option value="">Choose…</option><option value="y" ${p==='y'?'selected':''}>They mix</option><option value="n" ${p==='n'?'selected':''}>They separate</option></select></label><button class="btn sm" data-rev="${m.k}" ${!p||r?'disabled':''}>Pour together</button>${r?`<p class="fb ${ok?'ok':'no'}">${ok?'Your prediction was right.':'Not what you predicted.'}</p><p class="small">${m.t}</p>`:''}</div>`}).join('')}</div>
+ <p class="caption">Particle pictures are simplified and illustrative.</p></section>`}
+function mxw(){const st=S.mx;$$('[data-pred]').forEach(s=>s.onchange=()=>{st.pred[s.dataset.pred]=s.value;save();show('mx',true)});$$('[data-rev]').forEach(b=>b.onclick=()=>{st.rev[b.dataset.rev]=1;save();show('mx',true)})}
+
+/* ---------- chrome ---------- */
+const MODS=[['m1','Bonds vs IMFs','5'],['m2','London dispersion','6'],['m3','Dipole-dipole','6'],['m4','Hydrogen bonding','7'],['m5','IMFs & properties','8'],['m6','IMF detective','8'],['mx','Solubility','+5 optional']];
+const DONE={m1:m1Done,m2:m2Done,m3:m3Done,m4:m4Done,m5:m5Done,m6:()=>!!(S.m6.sub&&S.m6.res),mx:mxDone};
+const VIEWS={m1:[m1,m1w],m2:[m2,m2w],m3:[m3,m3w],m4:[m4,m4w],m5:[m5,m5w],m6:[m6,m6w],mx:[mx,mxw]};
+const visMods=()=>MODS.filter(m=>m[0]!=='mx'||S.mode===45);
+function refresh(){const vm=visMods();$('#rail').innerHTML=vm.map(([k,t,m],i)=>`<button data-go="${k}" aria-current="${S.view===k}" class="${DONE[k]()?'done':''}"><span class="n">${k==='mx'?'Extension':'Module '+(i+1)} · ${m} min${DONE[k]()?' ✓':''}</span><span class="t">${t}</span></button>`).join('');
+ const core=vm.filter(m=>m[0]!=='mx'),d=core.filter(([k])=>DONE[k]()).length;$('#progress').innerHTML=`<span class="lbl">Progress</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${core.length}" aria-valuenow="${d}" aria-label="Modules complete"><i style="width:${d/core.length*100}%"></i></div><span class="lbl">${d} of ${core.length} modules · ${S.mode===30?'30-min streamlined':'40-min plan + 5-min extension'}</span>`}
+function show(k,keep){if(!VIEWS[k]||(k==='mx'&&S.mode!==45))k='m1';TICK=null;try{speechSynthesis.cancel()}catch(e){}const y=scrollY,ae=document.activeElement,fk=ae&&ae.getAttribute&&ae.getAttribute('data-key');S.view=k;save();$('#views').innerHTML=VIEWS[k][0]();VIEWS[k][1]();refresh();if(keep)scrollTo(0,y);if(fk){const el=document.querySelector(`#views [data-key="${CSS.escape(fk)}"]`);if(el)el.focus()}}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}
+ const h=e.target.closest('[data-hint]');if(h){const p=$('#h-'+h.dataset.hint);if(p){p.hidden=!p.hidden;h.setAttribute('aria-expanded',String(!p.hidden));h.textContent=p.hidden?'Show hint':'Hide hint'}return}
+ const tm=e.target.closest('[data-term]');$$('.tip').forEach(x=>x.remove());if(tm){const d=document.createElement('div');d.className='tip';d.setAttribute('role','tooltip');d.textContent=GDEF[tm.dataset.term]||'';document.body.appendChild(d);const b=tm.getBoundingClientRect();d.style.left=Math.max(8,Math.min(innerWidth-296,b.left+scrollX))+'px';d.style.top=(b.bottom+scrollY+6)+'px'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.tip').forEach(x=>x.remove())});
+$('#modeSel').value=String(S.mode);$('#modeSel').onchange=e=>{S.mode=+e.target.value;save();show(S.view)};
+$('#lvlSel').value=String(S.level);$('#lvlSel').onchange=e=>{S.level=+e.target.value;save();show(S.view,true)};
+$('#glossBtn').onclick=()=>toggleGloss($('#gloss').hidden);
+if(!('speechSynthesis' in window))$('#readBtn').hidden=true;
+$('#readBtn').onclick=()=>{try{speechSynthesis.cancel();const t=$('#views .shead .t');if(t)speechSynthesis.speak(new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g,' ')))}catch(e){}};
+const applyMotion=()=>{document.body.classList.toggle('still',S.still);$('#motionBtn').setAttribute('aria-pressed',String(S.still));$('#motionBtn').textContent='Reduce motion: '+(S.still?'on':'off')};
+$('#motionBtn').onclick=()=>{S.still=!S.still;save();applyMotion();show(S.view,true)};
+const hostTheme=document.documentElement.getAttribute('data-theme');
+const THEMES=['auto','light','dark'],TNAME={auto:'Auto',light:'Light',dark:'Dark'};
+let themePref='auto';try{const tp=localStorage.getItem('theme-pref');if(THEMES.includes(tp))themePref=tp}catch(e){}
+const applyTheme=()=>{const r=document.documentElement;if(themePref==='auto'){if(hostTheme!==null)r.setAttribute('data-theme',hostTheme);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',themePref);
+  const nx=THEMES[(THEMES.indexOf(themePref)+1)%3],b=$('#themeBtn');b.textContent='Theme: '+TNAME[themePref];
+  b.setAttribute('aria-label','Color theme: '+TNAME[themePref]+(themePref==='auto'?' (follows system setting)':'')+'. Activate to switch to '+TNAME[nx]+'.')};
+$('#themeBtn').onclick=()=>{themePref=THEMES[(THEMES.indexOf(themePref)+1)%3];try{localStorage.setItem('theme-pref',themePref)}catch(e){}applyTheme()};
+let last=0;function frame(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(TICK)TICK(dt);requestAnimationFrame(frame)}
+applyTheme();applyMotion();show(location.hash.slice(1)||S.view);requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
