@@ -1,4 +1,4 @@
-# Intermolecular Forces Lab: Why Do Molecules Stick Together?
+# Intermolecular Forces Lesson: Why Do Molecules Stick Together?
 
 An interactive 30–45 minute lab on intermolecular forces (IMFs) for 10th-grade New York State Regents Chemistry (NYSSLS HS-PS1-3). Students investigate London dispersion forces, dipole-dipole attractions, and hydrogen bonding, then use them to explain boiling points, evaporation, and surface tension. It builds on the Covalent Bonding, Bond Polarity, and Molecular Shapes labs and prepares students for the NYSED *The Fast and the Fragrant* investigation.
 

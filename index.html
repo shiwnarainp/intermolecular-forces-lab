@@ -6,13 +6,13 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>Intermolecular Forces Lab</title>
+<title>Intermolecular Forces Lesson</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@500;700&display=swap">
 <style>
-/* Intermolecular Forces Lab: solid lines = covalent bonds, dashed/dotted = intermolecular forces; δ+ amber, δ− violet; electron density = grey shading; atom colors are labels only (no red/blue, reserved for protons/neutrons); each station pairs an interactive model (left) with tasks (right), stacking on narrow screens. Dark navy palette on bare :root; light via prefers-color-scheme (Auto) or data-theme="light"; header toggle cycles Auto/Light/Dark. Particle colors: protons red, neutrons blue, electrons grey. Atom status rings: green = complete outer shell, amber dashed = needs more shared pairs, red = too many shared pairs (always with a text label). */
+/* Intermolecular Forces Lesson: solid lines = covalent bonds, dashed/dotted = intermolecular forces; δ+ amber, δ− violet; electron density = grey shading; atom colors are labels only (no red/blue, reserved for protons/neutrons); each station pairs an interactive model (left) with tasks (right), stacking on narrow screens. Dark navy palette on bare :root; light via prefers-color-scheme (Auto) or data-theme="light"; header toggle cycles Auto/Light/Dark. Particle colors: protons red, neutrons blue, electrons grey. Atom status rings: green = complete outer shell, amber dashed = needs more shared pairs, red = too many shared pairs (always with a text label). */
 :root{
   color-scheme:dark;
   --bg:#0b1020; --bg2:#10172b; --panel:#141c33; --panel2:#1a2440; --ink:#e9edf8; --muted:#9ba6c4; --line:#2a3657;
@@ -280,7 +280,7 @@ svg.big .dragw{cursor:grab} svg.big .dragw:focus{outline:none} svg.big .dragw:fo
 
 
 <header class="top"><div class="wrap">
-  <div class="stack" style="gap:6px"><p class="eyebrow">Regents Chemistry · Chemical bonding · Interactive lab</p><h1>Intermolecular Forces Lab</h1>
+  <div class="stack" style="gap:6px"><p class="eyebrow">Regents Chemistry · Chemical bonding · Interactive lab</p><h1>Intermolecular Forces Lesson</h1>
     <p class="sub">Why do molecules stick together?</p></div>
   <div class="tools">
     <label class="small muted" for="modeSel">Class length</label><select id="modeSel"><option value="30">30 min (streamlined)</option><option value="45">40 min + 5-min extension</option></select>
@@ -641,7 +641,7 @@ function m6(){const st=S.m6,res=st.res,sub=st.sub;
  <div class="stack">${cards}</div>${!sub?`<div class="row"><button class="btn" id="aSubmit">Submit answers</button><span class="fb no" id="aMsg"></span></div>`:''}
  ${sub&&res?`<div class="card"><h3>Results summary</h3><label class="fld" style="max-width:320px">Your name<input id="nameIn" value="${esc(S.name)}" autocomplete="off"></label><textarea id="report" readonly aria-label="Results summary">${esc(report())}</textarea><div class="row"><button class="btn ghost" id="copyR">Copy summary</button><span class="small" id="copyMsg" aria-live="polite"></span></div></div>`:''}</section>`}
 function report(){const st=S.m6,res=st.res||[],c=res.filter(Boolean).length,L=['','Beginning','Developing','Approaching','Proficient'][S.level];
- return `Intermolecular Forces Lab: results\nName: ${S.name||'(not entered)'}\nClass mode: ${S.mode===30?'30-minute':'40-minute + extension'} · Level: ${L}\n\nModules\n${visMods().filter(m=>m[0]!=='m6').map(([k,t])=>`${t}: ${DONE[k]()?'complete':'not yet'}`).join('\n')}\n\nIMF Detective: ${c}/10 (${c*10}%) · ${mastery(c)}${st.first!=null?` · first try ${st.first}/10`:''}\nReview: ${[...new Set(AQ.filter((q,i)=>!res[i]).map(q=>q.c))].join(', ')||'none'}`}
+ return `Intermolecular Forces Lesson: results\nName: ${S.name||'(not entered)'}\nClass mode: ${S.mode===30?'30-minute':'40-minute + extension'} · Level: ${L}\n\nModules\n${visMods().filter(m=>m[0]!=='m6').map(([k,t])=>`${t}: ${DONE[k]()?'complete':'not yet'}`).join('\n')}\n\nIMF Detective: ${c}/10 (${c*10}%) · ${mastery(c)}${st.first!=null?` · first try ${st.first}/10`:''}\nReview: ${[...new Set(AQ.filter((q,i)=>!res[i]).map(q=>q.c))].join(', ')||'none'}`}
 function m6w(){const st=S.m6;$$('[data-a6]').forEach(i=>i.onchange=()=>{st.a[i.dataset.a6]=+i.value;save()});
  const sb=$('#aSubmit');if(sb)sb.onclick=()=>{const miss=AQ.map((q,i)=>st.a[i]==null?i+1:null).filter(Boolean);if(miss.length){$('#aMsg').textContent='Answer every challenge first (missing: '+miss.join(', ')+').';return}st.res=AQ.map((q,i)=>st.a[i]===0);if(st.first==null)st.first=st.res.filter(Boolean).length;st.sub=true;save();show('m6',true)};
  const rt=$('#retry');if(rt)rt.onclick=()=>{st.res.forEach((r,i)=>{if(!r)delete st.a[i]});st.sub=false;save();show('m6',true)};const pb=$('#printB');if(pb)pb.onclick=()=>window.print();
