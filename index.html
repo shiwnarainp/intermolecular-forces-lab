@@ -296,7 +296,7 @@ const DEF=()=>({v:1,view:'m1',mode:45,level:2,still:false,
  m1:{show:'both',clicked:{},q:{}},
  m2:{tmp:true,ind:true,q:{},hal:null,seen:false},
  m3:{rotA:0,rotB:0,dist:150,seen:{},q:{}},
- m4:{wx:400,wy:110,hb:false,cls:{},clsChk:false,st:60,seenSt:{},q:{}},
+ m4:{wx:400,wy:110,hb:false,cls:{},clsChk:false,st:60,seenSt:{},q:{},mix:'WN',mixSeen:{}},
  m5:{sel:'H2O',order:['H2O','CH4','NH3','HCl'],ordChk:false,evA:20,evB:80,evDone:false,dom:{},domChk:false,q:{}},
  m6:{a:{},sub:false,res:null,first:null},
  mx:{pred:{},rev:{},ans:'',shown:false},name:''});
@@ -465,7 +465,7 @@ function m3w(){const st=S.m3;const rd=()=>{const d=ddState();if(d.close){st.seen
 const F4=[[100,85,0],[175,148,-50],[175,246,40]];
 const CLS4=['H2O','NH3','HF','HCl','CH4'];
 const M4Q={bp:{q:'Water boils at 100 °C but H₂S boils at −60 °C, even though H₂S molecules are heavier. Why?',o:[['Water molecules form hydrogen bonds (H bonded to O), so much more energy is needed to separate them; H₂S cannot hydrogen-bond like this.',1,'Sulfur is not N, O, or F, so H₂S has only dipole-dipole and dispersion forces.'],['Water molecules are bigger.',0,'H₂S is actually heavier; size alone would predict the opposite.'],['Boiling breaks the O—H bonds.',0,'Boiling separates whole molecules.'],['H₂S is nonpolar.',0,'H₂S is slightly polar; the big difference is hydrogen bonding.']]}};
-const m4Done=()=>S.m4.hb&&S.m4.clsChk&&CLS4.every(k=>(S.m4.cls[k]==='y')===SUB[k].hb)&&S.m4.seenSt.low&&S.m4.seenSt.high&&mcOK(M4Q.bp,S.m4.q,'bp');
+const m4Done=()=>S.m4.hb&&S.m4.clsChk&&CLS4.every(k=>(S.m4.cls[k]==='y')===SUB[k].hb)&&S.m4.seenSt.low&&S.m4.seenSt.high&&mcOK(M4Q.bp,S.m4.q,'bp')&&Object.keys(S.m4.mixSeen||{}).length>=2&&mcOK(MIXQ,S.m4.q,'mix');
 function wSVG(){const st=S.m4,W=[...F4,[st.wx,st.wy,200]],hp=hbPairs(W,90),drag=hp.filter(p=>p.i===3||p.j===3);let s='';
  hp.forEach(p=>s+=imfLine(p.H[0],p.H[1],p.O[0],p.O[1],'hb'));F4.forEach(w=>s+=mol2('H2O',w[0],w[1],{rot:w[2],delta:true}));
  s+=`<g class="dragw" tabindex="0" role="button" data-key="dragw" aria-label="Movable water molecule. Drag it with the mouse or finger, or use the arrow keys. ${drag.length?drag.length+' hydrogen bond'+(drag.length>1?'s':'')+' formed.':'No hydrogen bonds yet.'}"><circle cx="${f1(st.wx)}" cy="${f1(st.wy)}" r="48" fill="var(--glow)" fill-opacity=".35" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/>${mol2('H2O',st.wx,st.wy,{rot:200,delta:true})}</g>`;
@@ -476,6 +476,38 @@ function stSVG(v){const lvl=90,sink=v<35,dip=sink?0:(1-v/100)*16;let s=`<rect x=
  for(let r=0;r<3;r++)for(let i=0;i<14;i++)s+=`<circle cx="${45+i*22.5+(r%2)*6}" cy="${lvl+42+r*24}" r="7" fill="var(--dens)" opacity=".35"/>`;
  const cy=sink?lvl+98:lvl-6+dip;s+=`<rect x="150" y="${f1(cy)}" width="60" height="7" rx="3.5" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="180" y="${f1(sink?lvl+90:cy-8)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">paper clip</text>`;
  return `<svg viewBox="0 0 360 210" style="width:100%;height:auto" role="img" aria-label="Water surface model at attraction strength ${v}: the paper clip ${sink?'sinks':'rests on the surface'}">${s}</svg>`}
+
+/* ---------- Module 4 A2: hydrogen bonds between different molecules ---------- */
+// donor: molecule whose H (bonded to N/O/F) points at the acceptor; acceptor: lone-pair atom faces the donor
+const MIXP={WN:{t:'Water + ammonia',d:'H2O',drot:-40.2,dh:34,dhi:2,a:'NH3',arot:90,lab:'O–H⋯N',hb:true,
+   x:'The H on water (bonded to O, so δ+) is attracted to the lone pair on ammonia’s N (δ−). Water is the donor; ammonia is the acceptor.'},
+ NW:{t:'Ammonia + water',d:'NH3',drot:-26.6,dh:31.3,dhi:2,a:'H2O',arot:-90,lab:'N–H⋯O',hb:true,
+   x:'Now ammonia donates: its H (bonded to N, so δ+) is attracted to a lone pair on water’s O (δ−). In a water–ammonia mixture, both kinds of hydrogen bond form.'},
+ FW:{t:'Hydrogen fluoride + water',d:'HF',drot:180,dh:20,dhi:0,a:'H2O',arot:-90,lab:'F–H⋯O',hb:true,
+   x:'HF’s H is bonded to F, the most electronegative element, so it is strongly δ+ and is attracted to a lone pair on water’s O.'},
+ MW:{t:'Methane + water (contrast)',d:'CH4',drot:0,dh:30,dhi:3,a:'H2O',arot:-90,lab:'',hb:false,
+   x:'No hydrogen bond: methane’s H atoms are bonded to C, not N, O, or F, so they are barely δ+. Only weak London dispersion attracts these molecules to each other. (Methane also barely dissolves in water.)'}};
+const MIXK=Object.keys(MIXP);
+const MIXQ={q:'In a mixture of water and ammonia, which hydrogen bonds can form between the two kinds of molecules?',o:[['Both O–H⋯N (water donates) and N–H⋯O (ammonia donates)',1,'Each molecule has H bonded to N or O and a lone-pair atom, so either can be the donor.'],['Only O–H⋯N',0,'Ammonia’s N–H hydrogens can also bond to water’s O.'],['Only N–H⋯O',0,'Water’s O–H hydrogens can also bond to ammonia’s N.'],['None: hydrogen bonds only form between identical molecules',0,'Hydrogen bonds also form between different molecules, such as water and ammonia.']]};
+const MA={k:1,p:0};
+function lonePair(x,y,dir){return [-1,1].map(s=>`<circle cx="${f1(x+dir*30)}" cy="${f1(y+s*6)}" r="3.6" fill="var(--ele)" stroke="var(--particle-edge)"/>`).join('')}
+function hbMixSVG(){const P=MIXP[S.m4.mix],k=still()?1:MA.k,e=ease(k),cy=128,ax=390,gap=P.hb?92:120,dcx=ax-gap-P.dh;
+ const dx=lerp(60,dcx,e),axx=lerp(500,ax,e),wig=k>=1&&!still()?Math.sin(MA.p*4)*3:0;let s='';
+ const H=atomPos(P.d,P.dhi,dx+wig,cy,P.drot);
+ if(k>=1){s+=P.hb?imfLine(H[0]+8,H[1],axx-18,cy,'hb'):imfLine(H[0]+12,H[1],axx-22,cy,'ldf');
+  s+=`<text x="${f1((H[0]+axx)/2)}" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="${P.hb?'var(--accent)':'var(--muted)'}">${P.hb?P.lab+' hydrogen bond':'London dispersion only: no hydrogen bond'}</text>`}
+ s+=mol2(P.d,dx+wig,cy,{rot:P.drot})+mol2(P.a,axx,cy,{rot:P.arot})+lonePair(axx,cy,-1);
+ if(P.hb)s+=`<text x="${f1(H[0])}" y="${f1(H[1]-20)}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--pos)">δ+</text>`;
+ else s+=`<text x="${f1(H[0])}" y="${f1(H[1]-20)}" text-anchor="middle" font-size="11" fill="var(--muted)">barely δ+</text>`;
+ s+=`<text x="${f1(axx-40)}" y="${cy-16}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--neg)">δ−</text>`;
+ s+=`<text x="${f1(dx)}" y="${cy+66}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${SUB[P.d].f}</text><text x="${f1(dx)}" y="${cy+82}" text-anchor="middle" font-size="11" fill="var(--muted)">${P.hb?'H donor':'no H on N, O, or F'}</text><text x="${f1(axx)}" y="${cy+66}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${SUB[P.a].f}</text><text x="${f1(axx)}" y="${cy+82}" text-anchor="middle" font-size="11" fill="var(--muted)">lone-pair acceptor</text>`;
+ return `<svg class="big" viewBox="0 0 560 220" style="max-width:760px;margin:auto" role="img" aria-label="${P.t}: ${P.hb?P.lab+' hydrogen bond forms':'no hydrogen bond, only London dispersion'}">${s}</svg>`}
+function mixCard(){const st=S.m4,P=MIXP[st.mix];return `<div class="card"><h3>A2: Hydrogen bonds between different molecules</h3>
+ <div class="chips" role="group" aria-label="Choose a pair of molecules">${MIXK.map(k=>`<button data-mix="${k}" aria-pressed="${st.mix===k}">${MIXP[k].t}${st.mixSeen[k]?' ✓':''}</button>`).join('')}</div>
+ <div class="stage" id="mixBox">${hbMixSVG()}</div>${legendLines}
+ <div class="row"><button class="btn ghost sm" id="mixReplay">↻ Replay animation</button></div>
+ <p class="note ${P.hb?'ok':''}" id="mixTxt">${P.x}</p>
+ ${mcHTML('mix',MIXQ,st.q)}<p class="small muted">Watch at least two different pairs (${Object.keys(st.mixSeen).length} so far). The grey dot pair on the acceptor is its lone pair. Simplified, illustrative model.</p></div>`}
 function m4(){const st=S.m4,w=wSVG();if(w.n)st.hb=true;const v=st.st;if(v<35)st.seenSt.low=1;if(v>=60)st.seenSt.high=1;const ok=st.clsChk&&CLS4.every(k=>(st.cls[k]==='y')===SUB[k].hb);
  return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 4 · 7 min</p><h2>Hydrogen bonding</h2><p>A ${T('hydrogen bond')} forms when an H covalently bonded to <b>N, O, or F</b> is attracted to a lone-pair N, O, or F atom on a <b>neighboring</b> molecule. It is not the covalent O—H bond inside a molecule.</p></div></div>
  <div class="wide"><div class="card"><h3>A: Build hydrogen bonds in water</h3><div class="stage" id="wbox">${w.svg}</div>${legendLines}<p class="small" id="whb">${st.hb?'✓ You formed a hydrogen bond. Notice: solid O—H covalent bonds inside each molecule, dashed hydrogen bonds between molecules.':'Drag the highlighted water molecule so one of its H atoms (δ+) gets near the O (δ−) of another molecule.'}</p>
@@ -483,6 +515,7 @@ function m4(){const st=S.m4,w=wSVG();if(w.n)st.hb=true;const v=st.st;if(v<35)st.
  <div class="stack"><div class="card"><h3>B: Which pure substances hydrogen-bond?</h3><div class="stack" style="gap:6px">${CLS4.map(k=>`<div class="sortrow ${st.clsChk?((st.cls[k]==='y')===SUB[k].hb?'ok':'no'):''}"><span><b>${SUB[k].f}</b> <span class="small muted">${SUB[k].n}</span></span><select data-cls="${k}" aria-label="${SUB[k].f}: hydrogen bonding?"><option value="">Choose…</option><option value="y" ${st.cls[k]==='y'?'selected':''}>Hydrogen bonding</option><option value="n" ${st.cls[k]==='n'?'selected':''}>No hydrogen bonding</option></select></div>`).join('')}</div>
   <div class="row"><button class="btn sm" id="clsChk">Check</button><span class="fb ${st.clsChk?(ok?'ok':'no'):''}">${st.clsChk?(ok?'Correct: H₂O, NH₃ and HF have H bonded to O, N or F.':'Look for H bonded directly to N, O, or F.'):''}</span></div>${hint('m4cls','HCl has H bonded to Cl (not N, O, F). CH₄ has H bonded to C.')}</div>
   <div class="note mis"><b>Misconceptions:</b> not every molecule with hydrogen forms hydrogen bonds. And hydrogen bonds overlap in strength with other forces; they are not always stronger than every other interaction.</div></div></div>
+ ${mixCard()}
  <div class="grid2"><div class="card"><h3>C: Surface tension</h3><div class="stage">${stSVG(v)}</div><label class="fld">Strength of attraction between molecules: <output>${v}</output><input type="range" id="stR" min="0" max="100" value="${v}"></label>
   <p class="small">${v<35?'Weak attractions: the surface “skin” breaks and the paper clip sinks.':'Strong attractions pull surface molecules inward and together, making a skin that supports the paper clip.'} ${st.seenSt.low&&st.seenSt.high?'✓':'(Try both weak and strong.)'}</p><p class="small muted">Illustrative model. Hydrogen bonding makes an important contribution to water's unusually high surface tension.</p></div>
  <div class="card"><h3>D: Water vs. hydrogen sulfide</h3><div class="stack" style="gap:6px">${['H2O','H2S'].map(k=>`<div class="mpbar"><span><b>${SUB[k].f}</b></span><div class="tr"><i style="width:${((SUB[k].bp+200)/320*100).toFixed(1)}%;background:${k==='H2O'?'var(--accent)':'var(--pos)'}"></i></div><span class="eq small">${fmtT(SUB[k].bp)}</span></div>`).join('')}</div>${mcHTML('bp',M4Q.bp,st.q)}<p class="small muted">Molecular mass, polarizability, and other interactions also affect boiling points.</p></div></div></section>`}
@@ -494,6 +527,10 @@ function m4w(){const st=S.m4,sv=$('#wsvg');
  sv.addEventListener('pointermove',e=>{if(!dg)return;const p=toSvg(e);st.wx=clamp(p.x-dg.dx,40,440);st.wy=clamp(p.y-dg.dy,40,320);rd()});
  const end=()=>{if(dg){dg=null;save()}};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end);
  sv.addEventListener('keydown',e=>{if(!e.target.closest('.dragw'))return;const m={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!m)return;e.preventDefault();st.wx=clamp(st.wx+m[0],40,440);st.wy=clamp(st.wy+m[1],40,320);save();rd()});
+ const mixRun=()=>{MA.k=still()?1:0;MA.p=0;if(!st.mixSeen[st.mix]){st.mixSeen[st.mix]=1;save()}
+  TICK=still()?null:dt=>{const b=$('#mixBox');if(!b){TICK=null;return}if(MA.k<1){MA.k=Math.min(1,MA.k+dt/2.2)}else MA.p+=dt;b.innerHTML=hbMixSVG();if(MA.k>=1&&MA.p===0)refresh()}};
+ $$('[data-mix]').forEach(b=>b.onclick=()=>{st.mix=b.dataset.mix;st.mixSeen[st.mix]=1;save();MA.k=still()?1:0;show('m4',true)});
+ $('#mixReplay').onclick=()=>{MA.k=0;MA.p=0;mixRun()};mixRun();
  $('#wreset').onclick=()=>{st.wx=400;st.wy=110;save();show('m4',true)};
  $$('[data-cls]').forEach(s=>s.onchange=()=>{st.cls[s.dataset.cls]=s.value;st.clsChk=false;save()});$('#clsChk').onclick=()=>{st.clsChk=true;save();show('m4',true)};
  $('#stR').oninput=e=>{st.st=+e.target.value;save();show('m4',true);const r=$('#stR');if(r)r.focus()};wireMC($('#views'),st.q,null,()=>show('m4',true))}
